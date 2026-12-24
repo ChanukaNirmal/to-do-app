@@ -6,6 +6,7 @@ import {
   Clock3,
   FileText,
   Pencil,
+  Repeat2,
   Target,
 } from "lucide-react";
 import type { Task } from "@/lib/types";
@@ -84,7 +85,7 @@ export function TaskItem({ task, onEdit, dense = false, showGoal = true }: TaskI
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <p
-            className={`min-w-0 break-words text-[0.92rem] font-bold leading-snug text-ink ${
+            className={`min-w-0 break-words text-[0.95rem] font-bold leading-[1.55] text-ink ${
               task.completed ? "strike-done" : ""
             }`}
           >
@@ -98,7 +99,7 @@ export function TaskItem({ task, onEdit, dense = false, showGoal = true }: TaskI
         </div>
 
         <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-          <CategoryChip category={task.category} short className="px-2 py-0.5 text-[0.67rem]" />
+          <CategoryChip category={task.category} short className="px-2 py-0.5 text-[0.73rem]" />
           {task.completed && task.completedAt ? (
             <span className="inline-flex items-center gap-1 text-[0.73rem] font-semibold text-brand">
               <Check size={12} strokeWidth={2.8} />
@@ -107,7 +108,7 @@ export function TaskItem({ task, onEdit, dense = false, showGoal = true }: TaskI
           ) : (
             <>
               <span
-                className={`pill bg-surface-2 px-2 py-0.5 text-[0.67rem] ${
+                className={`pill bg-surface-2 px-2 py-0.5 text-[0.73rem] ${
                   deadline.tone === "overdue"
                     ? "bg-danger-soft text-danger"
                     : "border border-line text-muted"
@@ -121,6 +122,12 @@ export function TaskItem({ task, onEdit, dense = false, showGoal = true }: TaskI
               </span>
             </>
           )}
+          {task.carriedFrom && !task.completed ? (
+            <span className="pill bg-accent-soft px-2 py-0.5 text-[0.73rem] text-[var(--accent-strong)]">
+              <Repeat2 size={11} className="mr-1 inline" aria-hidden="true" />
+              පෙර දිනයේ සිට
+            </span>
+          ) : null}
           {goal ? (
             <span className="inline-flex max-w-[12rem] items-center gap-1 truncate text-[0.72rem] font-semibold text-muted">
               <Target size={12} className="shrink-0 text-accent" aria-hidden="true" />

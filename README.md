@@ -14,8 +14,9 @@ The app is free for **3 days**. After that, users continue by sending a **Rs 50 
 - **ප්‍රගතිය (Insights)** — current/best streak, 12-week consistency heatmap, weekly progress vs. target, category breakdown, schedule blocks done, goals completed, and motivating messages.
 - **Motivation & summaries** — a fresh Sinhala quote each day, streak cues, encouraging nudges, a **දවසේ සාරාංශය (Day summary)** modal with copy-summary, and an optional automatic day-end summary at a time you choose (default 9:00 PM).
 - **Reminders** — per-task and per-block reminders with browser notifications (when permission is granted) plus in-app reminder toasts.
+- **Next-day tasks your way** — choose whether unfinished tasks automatically reappear the next day (**Settings → ඊළඟ දවසේ වැඩ**), or override it per task when adding/editing. When carry-over is off, an evening **"හෙට දවස සැලසුම් කරමු"** reminder (default 8:30 PM, configurable) opens a quick "add tomorrow's tasks" sheet.
 - **Installable PWA** — explicit install button in the header/sidebar/settings, guided install instructions for Android/iOS, manifest shortcuts and icons, offline-friendly service worker.
-- **Sinhala UI** with a warm emerald / cream / apricot design, light / dark / system themes, desktop sidebar + mobile bottom navigation.
+- **Sinhala-first UI** with crisp Noto Sans Sinhala / Noto Serif Sinhala typography, generous whitespace, smooth staggered animations, warm emerald / cream / apricot design, light / dark / system themes, desktop sidebar + mobile bottom navigation.
 - **Local-first data** — everything is stored in your browser's `localStorage`; export / import JSON backups and reset data from Settings.
 - **3-day free trial + Rs 50 reload activation** with signed request keys, approval keys and entitlements (no database required).
 
@@ -171,6 +172,7 @@ The portal is `noindex`, protected by a password and an HttpOnly session cookie 
 
 - Task reminders (at due time or 5/10/30/60 minutes… options: on time, 10 min, 30 min, 1 hour, 1 day before, or none) and schedule-block reminders fire while DailyWin is open in a tab (including in the background tab, subject to browser throttling). Due reminders are checked every ~15 seconds and on tab focus.
 - Browser notifications are shown if permission was granted (`Settings → Notifications`); otherwise an in-app toast appears with a button to jump to the right view.
+- When **Settings → ඉතිරි වැඩ ඊළඟ දවසෙත් පෙන්වන්න** is off, the evening **හෙට වැඩ එකතු කරන්න** reminder fires once per day at `tomorrowReminderTime` (default `20:30`) and opens the quick tomorrow-planning modal.
 - True push notifications while the app is fully closed are not provided (that would require a push server); installing the PWA and keeping it open in the background gives the best results.
 
 ### Day-end summary
@@ -230,9 +232,3 @@ public/sw.js, public/icons/*
 ## License
 
 Private project — all rights reserved by the DailyWin owner.
-"# to-do-web-app" 
-"# DailyWin-app" 
-"# DailyWin-app" 
-"# DailyWin-app" 
-"# to-do-app" 
-"# to-do-app" 

@@ -116,7 +116,7 @@ export function ScheduleView({ nowMs }: ScheduleViewProps) {
   const weekRangeLabel = `${MONTHS[weekStartDate.getMonth()]} ${weekStartDate.getDate()} – ${MONTHS[weekEndDate.getMonth()]} ${weekEndDate.getDate()}`;
 
   return (
-    <div className="animate-enter space-y-5">
+    <div className="stagger space-y-6 sm:space-y-7">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="eyebrow mb-1.5 flex items-center gap-1.5">

@@ -35,6 +35,7 @@ import {
 } from "@/components/license/ActivationFlow";
 import { DaySummaryModal } from "@/components/DaySummaryModal";
 import { TaskModal } from "@/components/tasks/TaskModal";
+import { TomorrowPlanModal } from "@/components/tasks/TomorrowPlanModal";
 import { TodayView } from "@/components/views/TodayView";
 import { ScheduleView } from "@/components/views/ScheduleView";
 import { GoalsView } from "@/components/views/GoalsView";
@@ -277,12 +278,12 @@ function Sidebar({
   );
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-[272px] flex-col overflow-y-auto border-r border-line bg-surface/75 px-4 py-5 backdrop-blur-xl lg:flex">
+    <aside className="fixed inset-y-0 left-0 z-40 hidden w-[280px] flex-col overflow-y-auto border-r border-line bg-surface/80 px-5 py-6 backdrop-blur-xl lg:flex">
       <div className="px-2">
-        <Brand size={38} subtitle="දවසේ රිද්මය" />
+        <Brand size={40} subtitle="දවසේ රිද්මය" />
       </div>
 
-      <nav className="mt-6 space-y-1" aria-label="ප්‍රධාන මෙනුව">
+      <nav className="mt-8 space-y-1.5" aria-label="ප්‍රධාන මෙනුව">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const active = view === item.id;
@@ -337,7 +338,7 @@ function Sidebar({
             </span>
           ) : null}
         </div>
-        <p className="relative mt-2.5 text-[0.82rem] font-semibold leading-relaxed text-ink">
+        <p className="font-editorial relative mt-2.5 text-[0.88rem] font-semibold leading-[1.75] text-ink">
           “{quote}”
         </p>
         <div className="relative mt-3 border-t border-line pt-3 text-[0.72rem] font-semibold text-muted">
@@ -350,7 +351,7 @@ function Sidebar({
         <button
           type="button"
           onClick={onOpenActivation}
-          className="group w-full rounded-[20px] border border-line bg-surface p-3.5 text-left transition hover:border-brand/40 hover:shadow-[var(--card-shadow)]"
+          className="card-hover group w-full rounded-[20px] border border-line bg-surface p-3.5 text-left hover:border-brand/40 hover:shadow-[var(--card-shadow)]"
         >
           <div className="flex items-start gap-2.5">
             <span
@@ -471,7 +472,7 @@ function TopBar({
 
   return (
     <header className="sticky top-0 z-30 border-b border-line/80 bg-bg/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-14 w-full max-w-[1280px] items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 w-full max-w-[1320px] items-center justify-between gap-2 px-4 sm:px-7 lg:px-10">
         <div className="flex min-w-0 items-center gap-3">
           <div className="lg:hidden">
             <Brand size={32} />
@@ -559,13 +560,13 @@ function BottomNav({
               type="button"
               onClick={() => onNavigate(item.id)}
               aria-current={active ? "page" : undefined}
-              className={`flex flex-col items-center gap-0.5 rounded-2xl px-1 py-1 text-[0.63rem] font-extrabold transition ${
+              className={`flex flex-col items-center gap-0.5 rounded-2xl px-1 py-1 text-[0.72rem] font-extrabold leading-tight transition ${
                 active ? "text-brand" : "text-muted active:text-ink"
               }`}
             >
               <span
-                className={`flex h-8 w-12 items-center justify-center rounded-full transition ${
-                  active ? "bg-brand-soft" : ""
+                className={`flex h-9 w-12 items-center justify-center rounded-full transition-all duration-300 ${
+                  active ? "bg-brand-soft scale-105" : ""
                 }`}
               >
                 <Icon size={19} strokeWidth={active ? 2.5 : 2.1} />
@@ -584,7 +585,7 @@ function BottomNav({
 /* ------------------------------------------------------------------ */
 
 function DailyWinRoot() {
-  const { data, hydrated, updateSettings } = useStore();
+  const { data, hydrated, updateSettings, rolloverToday } = useStore();
   const license = useLicense();
   const { toast } = useToast();
   const install = useInstall();
@@ -599,6 +600,9 @@ function DailyWinRoot() {
   }>({ open: false, task: null });
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [activationOpen, setActivationOpen] = useState(false);
+  const [tomorrowPlanOpen, setTomorrowPlanOpen] = useState(false);
+
+  const openTomorrowPlan = useCallback(() => setTomorrowPlanOpen(true), []);
 
   const dataRef = useRef(data);
   dataRef.current = data;
@@ -606,7 +610,7 @@ function DailyWinRoot() {
   licenseRef.current = license;
   const modalOpenRef = useRef(false);
   modalOpenRef.current =
-    taskModal.open || summaryOpen || activationOpen || guideIsOpen;
+    taskModal.open || summaryOpen || activationOpen || guideIsOpen || tomorrowPlanOpen;
 
   /* ---------- URL <-> view ---------- */
   useEffect(() => {
@@ -665,6 +669,23 @@ function DailyWinRoot() {
       window.removeEventListener("focus", onVisible);
     };
   }, []);
+
+  /* ---------- Day rollover ---------- */
+  useEffect(() => {
+    if (!hydrated) return;
+    rolloverToday();
+    const timer = window.setInterval(rolloverToday, 30_000);
+    const onVisible = () => {
+      if (document.visibilityState === "visible") rolloverToday();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("focus", onVisible);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("focus", onVisible);
+    };
+  }, [hydrated, rolloverToday]);
 
   /* ---------- Theme ---------- */
   const themePref = data.settings.theme;
@@ -760,11 +781,19 @@ function DailyWinRoot() {
         toast(`🔔 ${item.title} — ${item.context}`, {
           kind: "reminder",
           duration: 9000,
-          actionLabel: item.kind === "block" ? "චක්‍රය බලන්න" : "වැඩ බලන්න",
-          onAction: () => goView(item.kind === "block" ? "schedule" : "today"),
+          actionLabel:
+            item.kind === "plan"
+              ? "හෙට වැඩ එකතු කරන්න"
+              : item.kind === "block"
+                ? "චක්‍රය බලන්න"
+                : "වැඩ බලන්න",
+          onAction: () => {
+            if (item.kind === "plan") openTomorrowPlan();
+            else goView(item.kind === "block" ? "schedule" : "today");
+          },
         });
         void showBrowserNotification(
-          "DailyWin මතක් කිරීම 🔔",
+          item.kind === "plan" ? "DailyWin · හෙට සැලසුම් කරමු ✨" : "DailyWin මතක් කිරීම 🔔",
           `${item.title}\n${item.context}`,
           item.key,
         );
@@ -780,7 +809,7 @@ function DailyWinRoot() {
       window.clearInterval(timer);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [remindersEnabled, goView, toast]);
+  }, [remindersEnabled, goView, toast, openTomorrowPlan]);
 
   /* ---------- Auto day summary ---------- */
   useEffect(() => {
@@ -876,7 +905,7 @@ function DailyWinRoot() {
         displayName={displayName}
       />
 
-      <div className="min-h-dvh lg:pl-[272px]">
+      <div className="min-h-dvh lg:pl-[280px]">
         <TopBar
           nowMs={nowMs}
           license={license}
@@ -888,20 +917,25 @@ function DailyWinRoot() {
           onCycleTheme={cycleTheme}
         />
 
-        <main className="mx-auto w-full max-w-[1280px] px-4 pb-28 pt-4 sm:px-6 sm:pt-5 lg:px-8 lg:pb-14 lg:pt-6">
+        <main className="mx-auto w-full max-w-[1320px] px-4 pb-28 pt-5 sm:px-7 sm:pt-7 lg:px-10 lg:pb-16 lg:pt-9">
           {view === "today" ? (
             <TodayView
               nowMs={nowMs}
               onOpenTaskModal={openTaskModal}
               onOpenSummary={openSummary}
               onGoView={goView}
+              onOpenTomorrowPlan={openTomorrowPlan}
             />
           ) : null}
           {view === "schedule" ? <ScheduleView nowMs={nowMs} /> : null}
           {view === "goals" ? <GoalsView nowMs={nowMs} onOpenTaskModal={openTaskModal} /> : null}
           {view === "insights" ? <InsightsView nowMs={nowMs} /> : null}
           {view === "settings" ? (
-            <SettingsView license={license} onOpenActivation={() => setActivationOpen(true)} />
+            <SettingsView
+              license={license}
+              onOpenActivation={() => setActivationOpen(true)}
+              onOpenTomorrowPlan={openTomorrowPlan}
+            />
           ) : null}
         </main>
       </div>
@@ -925,6 +959,12 @@ function DailyWinRoot() {
         open={activationOpen}
         onClose={() => setActivationOpen(false)}
         license={license}
+      />
+
+      <TomorrowPlanModal
+        open={tomorrowPlanOpen}
+        onClose={() => setTomorrowPlanOpen(false)}
+        nowMs={nowMs}
       />
     </div>
   );

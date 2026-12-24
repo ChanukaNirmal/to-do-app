@@ -45,9 +45,10 @@ export function completedOnDate(tasks: Task[], dateKey: string): Task[] {
     .sort((a, b) => (a.completedAt! < b.completedAt! ? -1 : 1));
 }
 
+/** Pending tasks scheduled for this exact day (carry-over tasks are rolled forward beforehand). */
 export function pendingUpTo(tasks: Task[], dateKey: string): Task[] {
   return tasks
-    .filter((t) => !t.completed && t.dueDate <= dateKey)
+    .filter((t) => !t.completed && t.dueDate === dateKey)
     .sort(compareTasksForToday);
 }
 

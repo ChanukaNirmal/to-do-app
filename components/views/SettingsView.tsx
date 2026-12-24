@@ -7,6 +7,7 @@ import {
   Bell,
   BellRing,
   CalendarClock,
+  CalendarPlus,
   Check,
   Copy,
   Database,
@@ -18,6 +19,7 @@ import {
   MessageCircle,
   Minus,
   Monitor,
+  Repeat2,
   Moon,
   Palette,
   Pencil,
@@ -66,9 +68,11 @@ const TARGET_PRESETS = [2, 3, 5];
 export function SettingsView({
   license,
   onOpenActivation,
+  onOpenTomorrowPlan,
 }: {
   license: UseLicenseResult;
   onOpenActivation: () => void;
+  onOpenTomorrowPlan: () => void;
 }) {
   const { data, updateSettings, replaceData, resetData } = useStore();
   const { toast } = useToast();
@@ -220,7 +224,7 @@ export function SettingsView({
   const trialPercentLeft = Math.max(0, Math.min(100, Math.round((license.trialMsLeft / (3 * DAY_MS)) * 100)));
 
   return (
-    <div className="animate-enter space-y-5">
+    <div className="stagger space-y-6 sm:space-y-7">
       <div>
         <div className="eyebrow mb-1.5 flex items-center gap-1.5">
           <Settings2 size={13} />
@@ -371,6 +375,72 @@ export function SettingsView({
             </div>
           </section>
 
+          {/* Carry-over / plan tomorrow */}
+          <section className="card p-5">
+            <SectionTitle
+              icon={Repeat2}
+              title="ඊළඟ දවසේ වැඩ"
+              desc="නිම නොකළ වැඩ ඊළඟ දවසට ගෙනියන්නද, නැත්නම් හෙට වැඩ අලුතින් ලියන්නද කියලා තෝරන්න."
+            />
+
+            <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface-2 px-3.5 py-3">
+              <div className="min-w-0">
+                <div className="text-[0.85rem] font-extrabold text-ink">
+                  ඉතිරි වැඩ ඊළඟ දවසෙත් පෙන්වන්න
+                </div>
+                <p className="mt-0.5 text-[0.74rem] leading-relaxed text-muted">
+                  සක්‍රීය කළොත් අද නිම නොකළ වැඩ හෙට උදෑසන &ldquo;අද&rdquo; ලැයිස්තුවේ ආයෙත් පෙන්නනවා. එක එක වැඩයකටත් මේක වෙනස් කරන්න පුළුවන්.
+                </p>
+              </div>
+              <Toggle
+                checked={settings.carryOver}
+                onChange={(v) => updateSettings({ carryOver: v })}
+                label="ඉතිරි වැඩ ඊළඟ දවසෙත් පෙන්වන්න"
+              />
+            </div>
+
+            {!settings.carryOver ? (
+              <div className="mt-3 space-y-3 rounded-2xl border border-brand/20 bg-brand-soft/45 p-3.5">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="text-[0.85rem] font-extrabold text-ink">
+                      සවස &ldquo;හෙට වැඩ එකතු කරන්න&rdquo; මතක් කිරීම
+                    </div>
+                    <p className="mt-0.5 text-[0.74rem] leading-relaxed text-muted">
+                      දවස ඉවර වෙන්න කලින් හෙට කරන්න ඉන්න වැඩ ටික ලියන්න මතක් කරනවා.
+                    </p>
+                  </div>
+                  <Toggle
+                    checked={settings.tomorrowReminderEnabled}
+                    onChange={(v) => updateSettings({ tomorrowReminderEnabled: v })}
+                    label="හෙට වැඩ එකතු කරන්න මතක් කිරීම"
+                  />
+                </div>
+                {settings.tomorrowReminderEnabled ? (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-surface px-3 py-2.5">
+                    <label htmlFor="settings-tomorrow-time" className="text-[0.78rem] font-bold text-ink">
+                      මතක් කරන වේලාව
+                    </label>
+                    <input
+                      id="settings-tomorrow-time"
+                      type="time"
+                      className="input w-auto px-3 py-1.5 font-sans text-[0.82rem]"
+                      value={settings.tomorrowReminderTime}
+                      onChange={(e) => {
+                        const v = e.target.value;
+                        if (/^([01]\d|2[0-3]):[0-5]\d$/.test(v)) updateSettings({ tomorrowReminderTime: v });
+                      }}
+                    />
+                  </div>
+                ) : null}
+                <button type="button" className="btn btn-soft btn-sm" onClick={onOpenTomorrowPlan}>
+                  <CalendarPlus size={15} />
+                  දැන් හෙට වැඩ ලියන්න
+                </button>
+              </div>
+            ) : null}
+          </section>
+
           {/* Daily rhythm: summary + reminders */}
           <section className="card p-5">
             <SectionTitle
@@ -452,7 +522,13 @@ export function SettingsView({
                               : "bg-accent-soft text-[var(--accent-strong)]"
                           }`}
                         >
-                          {item.kind === "task" ? <Check size={16} /> : <Bell size={15} />}
+                          {item.kind === "task" ? (
+                            <Check size={16} />
+                          ) : item.kind === "plan" ? (
+                            <CalendarPlus size={15} />
+                          ) : (
+                            <Bell size={15} />
+                          )}
                         </span>
                         <div className="min-w-0 flex-1">
                           <div className="truncate text-[0.82rem] font-bold text-ink">{item.title}</div>

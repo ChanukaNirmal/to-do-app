@@ -176,7 +176,7 @@ export function InsightsView({ nowMs }: { nowMs: number }) {
   const achievedCount = milestones.filter((m) => m.value >= m.goal).length;
 
   return (
-    <div className="animate-enter space-y-5">
+    <div className="stagger space-y-6 sm:space-y-7">
       <div>
         <div className="eyebrow mb-1.5 flex items-center gap-1.5">
           <TrendingUp size={13} />

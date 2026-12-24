@@ -5,6 +5,7 @@ import {
   ArrowRight,
   CalendarCheck2,
   CalendarDays,
+  CalendarPlus,
   CheckCircle2,
   Clock3,
   Flame,
@@ -50,9 +51,16 @@ interface TodayViewProps {
   onOpenTaskModal: (opts?: { task?: Task; defaults?: Partial<TaskInput> }) => void;
   onOpenSummary: () => void;
   onGoView: (view: ViewId) => void;
+  onOpenTomorrowPlan: () => void;
 }
 
-export function TodayView({ nowMs, onOpenTaskModal, onOpenSummary, onGoView }: TodayViewProps) {
+export function TodayView({
+  nowMs,
+  onOpenTaskModal,
+  onOpenSummary,
+  onGoView,
+  onOpenTomorrowPlan,
+}: TodayViewProps) {
   const { data, addTask } = useStore();
   const { toast } = useToast();
   const [tab, setTab] = useState<TabId>("today");
@@ -145,7 +153,7 @@ export function TodayView({ nowMs, onOpenTaskModal, onOpenSummary, onGoView }: T
   const maxWeekCount = Math.max(target, ...weekKeys.map((k) => countsByDate.get(k) ?? 0), 1);
 
   return (
-    <div className="animate-enter space-y-5">
+    <div className="stagger space-y-6 sm:space-y-7">
       {/* Greeting */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -153,10 +161,10 @@ export function TodayView({ nowMs, onOpenTaskModal, onOpenSummary, onGoView }: T
             <Sunrise size={13} />
             {todayDateLabel}
           </div>
-          <h1 className="font-display text-[1.65rem] font-extrabold leading-tight tracking-[-0.015em] text-ink sm:text-[2rem]">
+          <h1 className="font-editorial text-[1.85rem] font-bold leading-[1.35] text-ink sm:text-[2.3rem]">
             {greetingForHour(now.getHours())}, {name}! <span aria-hidden="true">👋</span>
           </h1>
-          <p className="mt-1.5 text-[0.88rem] text-muted">
+          <p className="mt-2 text-[0.92rem] leading-relaxed text-muted">
             {done === 0
               ? "අදට පොඩි පියවරක් තැබුවොත් ඇති. පටන් ගමු!"
               : done >= target
@@ -369,7 +377,7 @@ export function TodayView({ nowMs, onOpenTaskModal, onOpenSummary, onGoView }: T
                   key={t.id}
                   type="button"
                   onClick={() => setTab(t.id)}
-                  className={`flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-[0.78rem] font-bold transition ${
+                  className={`flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-[0.82rem] font-bold transition ${
                     tab === t.id
                       ? "bg-surface text-ink shadow-[0_3px_10px_-5px_rgba(15,35,28,0.3)]"
                       : "text-muted hover:text-ink"
@@ -378,7 +386,7 @@ export function TodayView({ nowMs, onOpenTaskModal, onOpenSummary, onGoView }: T
                 >
                   {t.label}
                   <span
-                    className={`rounded-full px-1.5 py-0.5 text-[0.66rem] font-extrabold leading-none ${
+                    className={`rounded-full px-1.5 py-0.5 text-[0.72rem] font-extrabold leading-none ${
                       tab === t.id ? "bg-brand-soft text-brand" : "bg-surface text-muted"
                     }`}
                   >
@@ -524,6 +532,25 @@ export function TodayView({ nowMs, onOpenTaskModal, onOpenSummary, onGoView }: T
 
         {/* Right column: quote + week pulse */}
         <aside className="order-4 space-y-4 self-start xl:col-span-4 xl:col-start-9 xl:row-start-2">
+          {!settings.carryOver ? (
+            <button
+              type="button"
+              onClick={onOpenTomorrowPlan}
+              className="card card-hover group flex w-full items-center gap-3.5 p-4 text-left hover:border-brand/40 hover:bg-brand-soft/40"
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-soft text-brand transition group-hover:bg-brand group-hover:text-white">
+                <CalendarPlus size={20} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[0.92rem] font-extrabold text-ink">හෙට වැඩ ලියමු ✨</span>
+                <span className="mt-0.5 block text-[0.76rem] leading-relaxed font-semibold text-muted">
+                  හෙට කරන්න ඉන්න දේවල් දැන්ම සැලසුම් කර තියන්න
+                </span>
+              </span>
+              <ArrowRight size={16} className="shrink-0 text-brand transition group-hover:translate-x-0.5" />
+            </button>
+          ) : null}
+
           <section className="relative overflow-hidden rounded-[24px] border border-line bg-accent-soft p-5">
             <div className="mb-3 flex items-center justify-between">
               <span className="text-[0.7rem] font-extrabold uppercase tracking-[0.14em] text-[var(--accent-strong)]">
@@ -533,7 +560,7 @@ export function TodayView({ nowMs, onOpenTaskModal, onOpenSummary, onGoView }: T
                 <Quote size={15} />
               </span>
             </div>
-            <p className="font-display text-[1.02rem] font-bold leading-relaxed text-ink">&ldquo;{quote}&rdquo;</p>
+            <p className="font-editorial text-[1.12rem] font-semibold leading-[1.75] text-ink">&ldquo;{quote}&rdquo;</p>
             <div className="pointer-events-none absolute -bottom-8 -right-4 h-24 w-24 rounded-full border-[14px] border-white/25" />
           </section>
 

@@ -26,6 +26,7 @@ import type {
 import {
   CATEGORY_IDS,
 } from "./categories";
+import { rolloverTasks } from "./carryover";
 import {
   calcStreak,
   completedOnDate,
@@ -44,6 +45,9 @@ export const DEFAULT_SETTINGS: Settings = {
   daySummaryTime: "21:00",
   autoSummary: true,
   defaultReminderTime: "09:00",
+  carryOver: false,
+  tomorrowReminderEnabled: true,
+  tomorrowReminderTime: "20:30",
   theme: "system",
   onboarded: false,
 };
@@ -116,6 +120,9 @@ function normalizeTask(raw: unknown): Task | null {
     reminderOffset,
     category: asCategory(raw.category),
     goalId: typeof raw.goalId === "string" && raw.goalId ? raw.goalId : null,
+    carryOver: raw.carryOver === true || raw.carryOver === false ? raw.carryOver : null,
+    carriedFrom:
+      typeof raw.carriedFrom === "string" && DATE_RE.test(raw.carriedFrom) ? raw.carriedFrom : null,
     completed,
     completedAt: completed ? asIso(raw.completedAt, new Date().toISOString()) : null,
     createdAt: asIso(raw.createdAt, new Date().toISOString()) ?? new Date().toISOString(),
@@ -199,6 +206,15 @@ function normalizeSettings(raw: unknown): Settings {
       typeof r.defaultReminderTime === "string" && TIME_RE.test(r.defaultReminderTime)
         ? r.defaultReminderTime
         : DEFAULT_SETTINGS.defaultReminderTime,
+    carryOver: typeof r.carryOver === "boolean" ? r.carryOver : DEFAULT_SETTINGS.carryOver,
+    tomorrowReminderEnabled:
+      typeof r.tomorrowReminderEnabled === "boolean"
+        ? r.tomorrowReminderEnabled
+        : DEFAULT_SETTINGS.tomorrowReminderEnabled,
+    tomorrowReminderTime:
+      typeof r.tomorrowReminderTime === "string" && TIME_RE.test(r.tomorrowReminderTime)
+        ? r.tomorrowReminderTime
+        : DEFAULT_SETTINGS.tomorrowReminderTime,
     theme,
     onboarded: typeof r.onboarded === "boolean" ? r.onboarded : false,
   };
@@ -219,14 +235,14 @@ export function normalizeAppData(raw: unknown, forceOnboarded = false): AppData 
     : [];
   const settings = normalizeSettings(raw.settings);
   if (forceOnboarded) settings.onboarded = true;
-  return {
+  return rolloverTasks({
     version: DATA_VERSION,
     tasks,
     goals,
     blocks,
     blockLogs: normalizeLogs(raw.blockLogs),
     settings,
-  };
+  });
 }
 
 interface ToggleResult {
@@ -251,6 +267,7 @@ interface StoreValue {
   deleteBlock: (id: string) => void;
   setBlockLog: (blockId: string, dateKey: string, status: BlockStatus | null) => void;
   updateSettings: (patch: Partial<Settings>) => void;
+  rolloverToday: () => void;
   applyTemplate: (template: ScheduleTemplate) => number;
   replaceData: (raw: unknown) => void;
   resetData: () => void;
@@ -263,6 +280,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
   const dataRef = useRef(data);
   dataRef.current = data;
+  const lastRolloverDayRef = useRef<string | null>(null);
 
   useEffect(() => {
     let loaded: AppData | null = null;
@@ -272,7 +290,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     } catch {
       loaded = null;
     }
-    if (loaded) setData(loaded);
+    if (loaded) {
+      dataRef.current = loaded;
+      setData(loaded);
+    }
+    lastRolloverDayRef.current = todayKey();
     setHydrated(true);
   }, []);
 
@@ -301,6 +323,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             : Math.round(clamp(input.reminderOffset, -10_080, 0)),
       category: input.category,
       goalId: input.goalId || null,
+      carryOver: input.carryOver === undefined ? null : input.carryOver,
+      carriedFrom: null,
       completed: false,
       completedAt: null,
       createdAt: new Date().toISOString(),
@@ -332,6 +356,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
                 : Math.round(clamp(patch.reminderOffset, -10_080, 0))
               : task.reminderOffset,
           goalId: patch.goalId !== undefined ? patch.goalId || null : task.goalId,
+          carryOver:
+            patch.carryOver !== undefined
+              ? patch.carryOver
+              : task.carryOver,
         };
       }),
     }));
@@ -467,8 +495,19 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       const s = { ...prev.settings, ...patch };
       s.dailyTarget = Math.round(clamp(s.dailyTarget, 1, 20));
       s.name = s.name.trim().slice(0, 40);
-      return { ...prev, settings: s };
+      return rolloverTasks({ ...prev, settings: s });
     });
+  }, []);
+
+  const rolloverToday = useCallback(() => {
+    const day = todayKey();
+    if (lastRolloverDayRef.current === day) return;
+    lastRolloverDayRef.current = day;
+    const next = rolloverTasks(dataRef.current, day);
+    if (next !== dataRef.current) {
+      dataRef.current = next;
+      setData(next);
+    }
   }, []);
 
   const applyTemplate = useCallback((template: ScheduleTemplate): number => {
@@ -490,6 +529,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const replaceData = useCallback((raw: unknown) => {
     const next = normalizeAppData(raw, true);
     dataRef.current = next;
+    lastRolloverDayRef.current = todayKey();
     setData(next);
   }, []);
 
@@ -499,6 +539,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       settings: { ...DEFAULT_SETTINGS, onboarded: true },
     };
     dataRef.current = next;
+    lastRolloverDayRef.current = todayKey();
     setData(next);
   }, []);
 
@@ -518,6 +559,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       deleteBlock,
       setBlockLog,
       updateSettings,
+      rolloverToday,
       applyTemplate,
       replaceData,
       resetData,
@@ -537,6 +579,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       deleteBlock,
       setBlockLog,
       updateSettings,
+      rolloverToday,
       applyTemplate,
       replaceData,
       resetData,

@@ -4,7 +4,7 @@ import { blocksForDate, getLog } from "./stats";
 
 export const FIRED_REMINDERS_KEY = "dailywin-fired-reminders-v1";
 
-export type ReminderKind = "task" | "block";
+export type ReminderKind = "task" | "block" | "plan";
 
 export interface ReminderItem {
   key: string;
@@ -75,10 +75,31 @@ function blockReminderItem(
   };
 }
 
+function planTomorrowItem(data: AppData, now: Date): ReminderItem | null {
+  const settings = data.settings;
+  if (settings.carryOver || !settings.tomorrowReminderEnabled) return null;
+  const day = todayKey(now);
+  const remindAt = combineDateTime(day, settings.tomorrowReminderTime);
+  return {
+    key: `plan:${day}`,
+    kind: "plan",
+    title: "හෙට දවස සැලසුම් කරමු ✨",
+    context: "හෙට කරන්න ඉන්න වැඩ ටික දැන්ම එකතු කරන්න",
+    remindAt,
+    dateKey: day,
+    lateWindowMs: 4 * HOUR,
+  };
+}
+
 /** Reminders that should be delivered right now and are not too stale. */
 export function collectDueReminders(data: AppData, now: Date): ReminderItem[] {
   const items: ReminderItem[] = [];
   const today = todayKey(now);
+  const plan = planTomorrowItem(data, now);
+  if (plan) {
+    const late = now.getTime() - plan.remindAt.getTime();
+    if (late >= 0 && late <= plan.lateWindowMs) items.push(plan);
+  }
   for (const task of data.tasks) {
     const item = taskReminderItem(task, data.settings);
     if (!item) continue;
@@ -101,6 +122,8 @@ export function collectDueReminders(data: AppData, now: Date): ReminderItem[] {
 export function getUpcomingReminders(data: AppData, now: Date, limit = 4): ReminderItem[] {
   const items: ReminderItem[] = [];
   const today = todayKey(now);
+  const plan = planTomorrowItem(data, now);
+  if (plan && plan.remindAt.getTime() > now.getTime()) items.push(plan);
   for (const task of data.tasks) {
     const item = taskReminderItem(task, data.settings);
     if (item && item.remindAt.getTime() > now.getTime()) items.push(item);

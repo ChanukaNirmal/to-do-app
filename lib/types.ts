@@ -21,6 +21,10 @@ export interface Task {
   reminderOffset: number | null;
   category: CategoryId;
   goalId: string | null;
+  /** null = follow Settings.carryOver; true/false = per-task override */
+  carryOver: boolean | null;
+  /** Original due date when an unfinished task was rolled into a later day */
+  carriedFrom: string | null;
   completed: boolean;
   completedAt: string | null;
   createdAt: string;
@@ -35,6 +39,7 @@ export interface TaskInput {
   reminderOffset?: number | null;
   category: CategoryId;
   goalId?: string | null;
+  carryOver?: boolean | null;
 }
 
 export interface Goal {
@@ -82,6 +87,11 @@ export interface Settings {
   daySummaryTime: string;
   autoSummary: boolean;
   defaultReminderTime: string;
+  /** Automatically show unfinished tasks again on the next day */
+  carryOver: boolean;
+  /** Evening reminder to add tomorrow's tasks when carryOver is off */
+  tomorrowReminderEnabled: boolean;
+  tomorrowReminderTime: string;
   theme: ThemePref;
   onboarded: boolean;
 }

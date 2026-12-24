@@ -8,6 +8,7 @@ import {
   ChevronDown,
   Clock3,
   Flag,
+  Repeat2,
   Sun,
   Target,
   Trash2,
@@ -62,6 +63,7 @@ export function TaskModal({ open, onClose, task = null, defaults }: TaskModalPro
   const [reminder, setReminder] = useState("0");
   const [category, setCategory] = useState<CategoryId>("personal");
   const [goalId, setGoalId] = useState("");
+  const [carryOver, setCarryOver] = useState<boolean | null>(null);
   const [showMore, setShowMore] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -87,6 +89,7 @@ export function TaskModal({ open, onClose, task = null, defaults }: TaskModalPro
       setReminder(REMINDER_OPTIONS.some((o) => o.value === offset) ? offset : "0");
       setCategory(task.category);
       setGoalId(task.goalId ?? "");
+      setCarryOver(task.carryOver);
       setShowMore(Boolean(task.notes || task.goalId));
     } else {
       setTitle("");
@@ -109,6 +112,7 @@ export function TaskModal({ open, onClose, task = null, defaults }: TaskModalPro
       );
       setCategory(defaults?.category ?? "personal");
       setGoalId(defaults?.goalId ?? "");
+      setCarryOver(defaults?.carryOver ?? null);
       setShowMore(Boolean(defaults?.notes || defaults?.goalId));
     }
     // Only re-initialise when the modal opens or switches task.
@@ -168,6 +172,7 @@ export function TaskModal({ open, onClose, task = null, defaults }: TaskModalPro
       reminderOffset: reminder === "none" ? null : Number(reminder),
       category,
       goalId: goalId || null,
+      carryOver,
     };
     if (task) {
       updateTask(task.id, input);
@@ -402,6 +407,49 @@ export function TaskModal({ open, onClose, task = null, defaults }: TaskModalPro
             </span>
           </div>
         ) : null}
+
+        <div className="rounded-2xl border border-line bg-surface-2 p-3.5">
+          <span className="field-label flex items-center gap-1.5">
+            <Repeat2 size={14} className="text-brand" />
+            ඉතිරි වුණොත් ඊළඟ දවසෙත් පෙන්නන්නද?
+          </span>
+          <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-3">
+            {(
+              [
+                {
+                  value: null,
+                  label: "සැකසුම් අනුව",
+                  sub: data.settings.carryOver ? "දැන්: ඔව්" : "දැන්: නෑ",
+                },
+                { value: true, label: "ඔව්, ඊළඟ දවසෙත්", sub: "නිම කරන තුරු" },
+                { value: false, label: "නෑ, එදිනට විතරයි", sub: "ඊළඟ දවසේ අලුතින්" },
+              ] as const
+            ).map((opt) => {
+              const active = carryOver === opt.value;
+              return (
+                <button
+                  key={String(opt.value)}
+                  type="button"
+                  onClick={() => setCarryOver(opt.value)}
+                  aria-pressed={active}
+                  className={`rounded-xl border px-3 py-2 text-left transition ${
+                    active
+                      ? "border-brand bg-brand-soft shadow-[inset_0_0_0_1px_var(--brand)]"
+                      : "border-line bg-surface hover:border-line-strong"
+                  }`}
+                >
+                  <span className={`block text-[0.8rem] font-extrabold ${active ? "text-brand" : "text-ink"}`}>
+                    {opt.label}
+                  </span>
+                  <span className="mt-0.5 block text-[0.68rem] font-medium text-muted">{opt.sub}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="field-hint mt-2">
+            නිම නොකළ වැඩ ඊළඟ දවසට ගෙනියන්න ඕනේ නම් &ldquo;ඔව්&rdquo; තෝරන්න. එහෙම නැත්නම් සවස &ldquo;හෙට වැඩ එකතු කරන්න&rdquo; මතක් කිරීමක් ලැබෙනවා.
+          </p>
+        </div>
 
         <div>
           <span className="field-label">වර්ගය</span>

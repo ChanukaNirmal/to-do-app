@@ -50,7 +50,7 @@ const THEME_INIT = `(function(){try{var pref=null;try{var raw=localStorage.getIt
 
 const PWA_INIT = `window.addEventListener("beforeinstallprompt",function(event){event.preventDefault();window.__deferredInstallPrompt=event;try{window.dispatchEvent(new Event("dailywin-install-ready"));}catch(e){}});window.addEventListener("appinstalled",function(){window.__deferredInstallPrompt=null;try{window.dispatchEvent(new Event("dailywin-installed"));}catch(e){}});if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}`;
 
-const FONT_VARS = `:root{--font-sinhala:"Noto Sans Sinhala","Iskoola Pota","Nirmala UI","Segoe UI",sans-serif;--font-jakarta:"Plus Jakarta Sans","Segoe UI",ui-sans-serif,system-ui,sans-serif;}`;
+const FONT_VARS = `:root{--font-sinhala:"Noto Sans Sinhala","Iskoola Pota","Nirmala UI","Segoe UI",sans-serif;--font-serif-sinhala:"Noto Serif Sinhala",Georgia,serif;--font-jakarta:"Plus Jakarta Sans","Segoe UI",ui-sans-serif,system-ui,sans-serif;}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -60,7 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400..900&family=Noto+Serif+Sinhala:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400..800&display=swap"
         />
         <style dangerouslySetInnerHTML={{ __html: FONT_VARS }} />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
