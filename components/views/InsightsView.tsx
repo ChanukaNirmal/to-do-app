@@ -84,7 +84,7 @@ export function InsightsView({ nowMs }: { nowMs: number }) {
       {
         id: "streak3",
         title: "දින 3 අඛණ්ඩව",
-        desc: "දින 3ක් ඉලක්කය සම්පූර්ණ කරන්න",
+        desc: "දින 3ක් Target එක සම්පූර්ණ කරන්න",
         icon: Flame,
         value: bestStreak,
         goal: 3,
@@ -100,7 +100,7 @@ export function InsightsView({ nowMs }: { nowMs: number }) {
       {
         id: "streak7",
         title: "සතියක අඛණ්ඩතාවය",
-        desc: "දින 7ක් ඉලක්කය සම්පූර්ණ කරන්න",
+        desc: "දින 7ක් Target එක සම්පූර්ණ කරන්න",
         icon: CalendarCheck2,
         value: bestStreak,
         goal: 7,
@@ -115,8 +115,8 @@ export function InsightsView({ nowMs }: { nowMs: number }) {
       },
       {
         id: "routine10",
-        title: "චක්‍ර කොටස් 10",
-        desc: "චක්‍ර කොටස් 10ක් නිම කරන්න",
+        title: "Routine කොටස් 10",
+        desc: "Routine කොටස් 10ක් නිම කරන්න",
         icon: Repeat2,
         value: totalBlocksDone,
         goal: 10,
@@ -124,15 +124,15 @@ export function InsightsView({ nowMs }: { nowMs: number }) {
       {
         id: "streak14",
         title: "දින 14 අඛණ්ඩව",
-        desc: "දින 14ක් ඉලක්කය සම්පූර්ණ කරන්න",
+        desc: "දින 14ක් Target එක සම්පූර්ණ කරන්න",
         icon: Trophy,
         value: bestStreak,
         goal: 14,
       },
       {
         id: "goal1",
-        title: "ඉලක්කයක් ජයගන්න",
-        desc: "ඉලක්කයක සියලු පියවර නිම කරන්න",
+        title: "Goal එකක් සම්පූර්ණ කරන්න",
+        desc: "Goal එකක සියලු පියවර නිම කරන්න",
         icon: Target,
         value: goalsCompleted,
         goal: 1,
@@ -147,8 +147,8 @@ export function InsightsView({ nowMs }: { nowMs: number }) {
       },
       {
         id: "streak30",
-        title: "මාසයක රිද්මය",
-        desc: "දින 30ක් ඉලක්කය සම්පූර්ණ කරන්න",
+        title: "මාසයක Flow එක",
+        desc: "දින 30ක් Target එක සම්පූර්ණ කරන්න",
         icon: Rocket,
         value: bestStreak,
         goal: 30,
@@ -163,8 +163,8 @@ export function InsightsView({ nowMs }: { nowMs: number }) {
       },
       {
         id: "routine50",
-        title: "චක්‍ර කොටස් 50",
-        desc: "චක්‍ර කොටස් 50ක් නිම කරන්න",
+        title: "Routine කොටස් 50",
+        desc: "Routine කොටස් 50ක් නිම කරන්න",
         icon: Layers,
         value: totalBlocksDone,
         goal: 50,
@@ -197,7 +197,7 @@ export function InsightsView({ nowMs }: { nowMs: number }) {
           tone="accent"
           value={currentStreak > 0 ? `දින ${currentStreak}` : "0"}
           label="දැනට අඛණ්ඩතාවය"
-          sub={currentStreak > 0 ? "අද ඉලක්කය රැකගන්න!" : "අද ඉලක්කයෙන් පටන් ගන්න"}
+          sub={currentStreak > 0 ? "අද Target එක රැකගන්න!" : "අද Target එකෙන් පටන් ගන්න"}
         />
         <StatCard
           icon={Trophy}
@@ -211,14 +211,14 @@ export function InsightsView({ nowMs }: { nowMs: number }) {
           tone="brand"
           value={String(totalCompleted)}
           label="නිම කළ මුළු වැඩ"
-          sub={`ඉලක්කය සම්පූර්ණ කළ දවස් ${hitTargetDays}`}
+          sub={`Target එක සම්පූර්ණ කළ දවස් ${hitTargetDays}`}
         />
         <StatCard
           icon={CalendarCheck2}
           tone="accent"
           value={String(activeDays)}
           label="සක්‍රීය දවස්"
-          sub={`පසුගිය දින 7න් ${last7Hit}ක් ඉලක්කය සම්පූර්ණයි`}
+          sub={`පසුගිය දින 7න් ${last7Hit}ක් Target එක සම්පූර්ණයි`}
         />
       </section>
 
@@ -229,17 +229,17 @@ export function InsightsView({ nowMs }: { nowMs: number }) {
           <section className="card p-4 sm:p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <div className="eyebrow mb-1">සතියේ රිද්මය</div>
+                <div className="eyebrow mb-1">සතියේ Flow එක</div>
                 <h2 className="font-display text-[1.08rem] font-extrabold text-ink">
                   මේ සතියේ වැඩ {weekTotal}ක් නිමයි
                 </h2>
                 <p className="mt-0.5 text-[0.78rem] text-muted">
-                  සතියේ ඉලක්කය වැඩ {weeklyTarget}ක් · දිනකට {target}ක්
+                  සතියේ Target වැඩ {weeklyTarget}ක් · දිනකට {target}ක්
                 </p>
               </div>
               <div className="flex items-center gap-3">
                 <div className="text-right">
-                  <div className="text-[0.68rem] font-bold text-muted">සතියේ ඉලක්කයෙන්</div>
+                  <div className="text-[0.68rem] font-bold text-muted">සතියේ Target එකෙන්</div>
                   <div className="font-sans text-[1.3rem] font-extrabold leading-tight text-brand">
                     {weeklyPercent}%
                   </div>
@@ -263,7 +263,7 @@ export function InsightsView({ nowMs }: { nowMs: number }) {
                   style={{ bottom: `${(target / maxValue) * 100}%` }}
                 >
                   <span className="absolute -top-2.5 right-0 rounded-full bg-brand-soft px-2 py-0.5 text-[0.58rem] font-extrabold text-brand ring-1 ring-brand/15">
-                    ඉලක්කය {target}
+                    Target {target}
                   </span>
                 </div>
                 <div className="relative flex h-full items-end gap-1.5 sm:gap-3">
@@ -337,7 +337,7 @@ export function InsightsView({ nowMs }: { nowMs: number }) {
               >
                 {weekDiff >= 0 ? <TrendingUp size={13} /> : <TrendingDown size={13} />}
                 {weekDiff === 0
-                  ? "එකම රිද්මය"
+                  ? "එකම Flow එක"
                   : weekDiff > 0
                     ? `+${weekDiff}ක් ඉදිරියෙන්`
                     : `${Math.abs(weekDiff)}ක් පිටුපස`}
@@ -407,7 +407,7 @@ export function InsightsView({ nowMs }: { nowMs: number }) {
             <div className="mt-3 grid grid-cols-3 gap-2">
               <div className="rounded-xl bg-surface-2 px-2 py-2.5 text-center">
                 <div className="font-sans text-[1.05rem] font-extrabold leading-none text-ink">{hitTargetDays}</div>
-                <div className="mt-1 text-[0.66rem] font-bold text-muted">ඉලක්කය සම්පූර්ණ කළ දවස්</div>
+                <div className="mt-1 text-[0.66rem] font-bold text-muted">Target එක සම්පූර්ණ කළ දවස්</div>
               </div>
               <div className="rounded-xl bg-surface-2 px-2 py-2.5 text-center">
                 <div className="font-sans text-[1.05rem] font-extrabold leading-none text-ink">{activeDays}</div>
@@ -415,12 +415,12 @@ export function InsightsView({ nowMs }: { nowMs: number }) {
               </div>
               <div className="rounded-xl bg-surface-2 px-2 py-2.5 text-center">
                 <div className="font-sans text-[1.05rem] font-extrabold leading-none text-brand">{last7Hit}/7</div>
-                <div className="mt-1 text-[0.66rem] font-bold text-muted">පසුගිය දින 7න් ඉලක්කය</div>
+                <div className="mt-1 text-[0.66rem] font-bold text-muted">පසුගිය දින 7න් Target එක</div>
               </div>
             </div>
             <p className="mt-2.5 flex items-start gap-2 px-0.5 text-[0.74rem] leading-relaxed text-muted">
               <Clock3 size={13} className="mt-0.5 shrink-0 text-brand" />
-              එක් එක් කොටුව දවසක්. අඳුරු කොළ පාට වැඩි වෙනකොට ඔයා ඒ දවසේ ඉලක්කයට ළඟට ගිහින්. දිනපතා එක පොඩි කොළ පාටක් හරි එකතු කරන්න!
+              එක් එක් කොටුව දවසක්. අඳුරු කොළ පාට වැඩි වෙනකොට ඔයා ඒ දවසේ Target එකට ළඟට ගිහින්. දිනපතා එක පොඩි කොළ පාටක් හරි එකතු කරන්න!
             </p>
           </section>
         </div>
@@ -470,7 +470,7 @@ export function InsightsView({ nowMs }: { nowMs: number }) {
                   හැම සන්ධිස්ථානයක්ම ජයගෙන ඇත! 🏆
                 </h3>
                 <p className="mt-1.5 text-[0.82rem] leading-relaxed text-ink/80">
-                  ඔයා දැන් ආදර්ශමත් මට්ටමක. මේ රිද්මය දිගටම රැකගෙන තවත් ලොකු දේවල් ජයගන්න!
+                  ඔයා දැන් ආදර්ශමත් මට්ටමක. මේ Flow එක දිගටම රැකගෙන තවත් ලොකු දේවල් ජයගන්න!
                 </p>
               </>
             )}
@@ -520,21 +520,21 @@ export function InsightsView({ nowMs }: { nowMs: number }) {
 
           {/* Routine + goals summary */}
           <section className="card p-5">
-            <div className="eyebrow mb-1">චක්‍ර සහ ඉලක්ක</div>
+            <div className="eyebrow mb-1">Routines සහ Goals</div>
             <h3 className="font-display text-[1.02rem] font-extrabold text-ink">තව ප්‍රගතිය</h3>
             <div className="mt-3 space-y-2">
               {[
                 {
                   icon: Repeat2,
-                  label: "නිම කළ චක්‍ර කොටස්",
+                  label: "නිම කළ Routine කොටස්",
                   value: String(totalBlocksDone),
-                  sub: data.blocks.length > 0 ? `චක්‍රයේ කොටස් ${data.blocks.length}ක්` : "චක්‍රයක් තවම නෑ",
+                  sub: data.blocks.length > 0 ? `Routine එකේ කොටස් ${data.blocks.length}ක්` : "Routine එකක් තවම නෑ",
                 },
                 {
                   icon: Target,
-                  label: "සම්පූර්ණ කළ ඉලක්ක",
+                  label: "සම්පූර්ණ කළ Goals",
                   value: `${goalsCompleted}/${data.goals.length}`,
-                  sub: data.goals.length > 0 ? "ඉලක්ක පිටුවෙන් බලන්න" : "ඉලක්ක තවම නෑ",
+                  sub: data.goals.length > 0 ? "Goals පිටුවෙන් බලන්න" : "Goals තවම නෑ",
                 },
                 {
                   icon: Award,

@@ -1,4 +1,4 @@
-# DailyWin — දවසේ රිද්මය 🌿
+# DailyWin — Daily Flow 🌿
 
 **DailyWin** is a Sinhala-first daily planner, recurring routine, goals and motivation PWA. Plan what you want to finish **today**, **this week**, or **by a custom deadline**; tick them off; follow a weekly recurring schedule; track goals, streaks and insights; and get reminders and a day-end summary. It is installable on your phone and works offline after the first load.
 
@@ -9,14 +9,15 @@ The app is free for **3 days**. After that, users continue by sending a **Rs 50 
 ## Features
 
 - **අදේ වැඩ (Today)** — add tasks with a title/notes, category, deadline (today / this week / custom date), time and reminder. Quick-add from the top card, tick tasks off with animated progress ring and confetti when you hit your daily target, plus day tabs for **Today / This week / Custom / All**.
-- **දෛනික චක්‍රය (Daily schedule)** — build a weekly looping routine from time blocks that repeat on chosen weekdays, mark blocks done each day, start from ready-made templates (student, office, fitness, etc.) and change any block time whenever you want.
-- **ඉලක්ක (Goals)** — track long-term goals with progress %, target dates, milestones, category, linked tasks and completion celebrations.
+- **Daily Routine (Schedule)** — build a weekly looping routine from time blocks that repeat on chosen weekdays, mark blocks done each day, start from ready-made templates (student, office, fitness, etc.) and change any block time whenever you want.
+- **Goals** — track long-term goals with progress %, target dates, milestones, category, linked tasks and completion celebrations.
+- **Mission Passed celebration** — when **Today Missions**, a **Goal**, or the **Daily Routine** reaches 100%, the `mission passed-1.mp4` clip plays once with no playback controls and disappears automatically. Settings → **Mission Passed** lets you turn it off or choose **Confetti** / **Golden Glow** instead (default: video).
 - **ප්‍රගතිය (Insights)** — current/best streak, 12-week consistency heatmap, weekly progress vs. target, category breakdown, schedule blocks done, goals completed, and motivating messages.
 - **Motivation & summaries** — a fresh Sinhala quote each day, streak cues, encouraging nudges, a **දවසේ සාරාංශය (Day summary)** modal with copy-summary, and an optional automatic day-end summary at a time you choose (default 9:00 PM).
 - **Reminders** — per-task and per-block reminders with browser notifications (when permission is granted) plus in-app reminder toasts.
 - **Next-day tasks your way** — choose whether unfinished tasks automatically reappear the next day (**Settings → ඊළඟ දවසේ වැඩ**), or override it per task when adding/editing. When carry-over is off, an evening **"හෙට දවස සැලසුම් කරමු"** reminder (default 8:30 PM, configurable) opens a quick "add tomorrow's tasks" sheet.
 - **Installable PWA** — explicit install button in the header/sidebar/settings, guided install instructions for Android/iOS, manifest shortcuts and icons, offline-friendly service worker.
-- **Sinhala-first UI** with crisp Noto Sans Sinhala / Noto Serif Sinhala typography, generous whitespace, smooth staggered animations, warm emerald / cream / apricot design, light / dark / system themes, desktop sidebar + mobile bottom navigation.
+- **Sinhala-first UI** with crisp Noto Sans Sinhala / Noto Serif Sinhala typography, generous whitespace, smooth staggered animations, warm emerald / cream / apricot design, light (default) / dark / system themes, desktop sidebar + mobile bottom navigation.
 - **Local-first data** — everything is stored in your browser's `localStorage`; export / import JSON backups and reset data from Settings.
 - **3-day free trial + Rs 50 reload activation** with signed request keys, approval keys and entitlements (no database required).
 
@@ -149,7 +150,7 @@ The portal is `noindex`, protected by a password and an HttpOnly session cookie 
 - **Approval key**: `AP-` + payload (request ID, duration, generated-at, expiry) + signature bound to the **full request key**.
   - Valid for **7 days** from generation — the customer must enter it before it expires.
   - When redeemed, the entitlement starts from `max(now, trial end, existing paid expiry)` so nothing is lost if the customer activates early or extends an existing plan.
-  - Duration `65535` days = **Lifetime** (never expires, shown as සදාකාලික).
+  - Duration `65535` days = **Lifetime** (never expires, shown as `Lifetime ප්‍රවේශය`).
   - Validation errors are specific: invalid key, expired key, not-yet-valid key, wrong request key, etc.
 - **Entitlement token**: returned by the server on successful redemption and stored on the device. Because it is signed and carries its own expiry, paid access keeps working offline after a successful activation; the app also refreshes status from the server when online.
 - **Re-extending**: activating another approval key while a paid plan is active adds the new days on top of `max(existing expiry, now)`.

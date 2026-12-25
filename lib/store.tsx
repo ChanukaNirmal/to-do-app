@@ -22,6 +22,7 @@ import type {
   Task,
   TaskInput,
   ThemePref,
+  CelebrationStyle,
 } from "./types";
 import {
   CATEGORY_IDS,
@@ -48,7 +49,8 @@ export const DEFAULT_SETTINGS: Settings = {
   carryOver: false,
   tomorrowReminderEnabled: true,
   tomorrowReminderTime: "20:30",
-  theme: "system",
+  celebration: "video",
+  theme: "light",
   onboarded: false,
 };
 
@@ -193,7 +195,14 @@ function normalizeSettings(raw: unknown): Settings {
     typeof r.dailyTarget === "number" && Number.isFinite(r.dailyTarget)
       ? Math.round(clamp(r.dailyTarget, 1, 20))
       : DEFAULT_SETTINGS.dailyTarget;
-  const theme: ThemePref = r.theme === "light" || r.theme === "dark" || r.theme === "system" ? r.theme : "system";
+  const theme: ThemePref = r.theme === "light" || r.theme === "dark" || r.theme === "system" ? r.theme : DEFAULT_SETTINGS.theme;
+  const celebration: CelebrationStyle =
+    r.celebration === "video" ||
+    r.celebration === "confetti" ||
+    r.celebration === "glow" ||
+    r.celebration === "off"
+      ? r.celebration
+      : DEFAULT_SETTINGS.celebration;
   return {
     name: typeof r.name === "string" ? r.name.trim().slice(0, 40) : "",
     dailyTarget,
@@ -215,6 +224,7 @@ function normalizeSettings(raw: unknown): Settings {
       typeof r.tomorrowReminderTime === "string" && TIME_RE.test(r.tomorrowReminderTime)
         ? r.tomorrowReminderTime
         : DEFAULT_SETTINGS.tomorrowReminderTime,
+    celebration,
     theme,
     onboarded: typeof r.onboarded === "boolean" ? r.onboarded : false,
   };

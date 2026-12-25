@@ -171,7 +171,7 @@ function saveHistory(items: HistoryItem[]): void {
 }
 
 function planSummary(durationDays: number, lifetime: boolean): string {
-  if (lifetime) return "සදාකාලික ප්‍රවේශය (Lifetime)";
+  if (lifetime) return "Lifetime ප්‍රවේශය";
   return `දින ${durationDays}ක plan`;
 }
 
@@ -193,7 +193,7 @@ function buildReplyMessage(result: GenerateData): string {
     "",
   ];
   if (result.lifetime) {
-    lines.push("🎉 Plan: සදාකාලික ප්‍රවේශය — DailyWin සදහටම ඔබේ!");
+    lines.push("🎉 Plan: Lifetime ප්‍රවේශය — DailyWin සදහටම ඔබේ!");
   } else {
     lines.push(
       `✅ Plan: දින ${result.durationDays}ක්${
@@ -206,7 +206,7 @@ function buildReplyMessage(result: GenerateData): string {
       lines.push("🎁 ඔබේ නොමිලේ දින ඉවර වූ පසුව මේ කාලය ආරම්භ වේ.");
     }
   }
-  lines.push("", "ස්තූතියි — DailyWin සමඟ ඔබේ දවසේ රිද්මය දිගටම ගෙනියන්න! 🌿");
+  lines.push("", "ස්තූතියි — DailyWin සමඟ ඔබේ Daily Flow දිගටම ගෙනියන්න! 🌿");
   return lines.join("\n");
 }
 
@@ -941,7 +941,7 @@ function AdminDashboard({
                 n={2}
                 icon={Sparkles}
                 title="Plan කාලය තෝරන්න"
-                desc="Customer ගේ ගෙවීමට ගැලපෙන කාලය තෝරන්න. පෙරනිමිය දින 30ක්."
+                desc="Customer ගේ ගෙවීමට ගැලපෙන කාලය තෝරන්න. Default දින 30ක්."
               />
 
               <div className="mt-4 flex flex-wrap gap-2">
@@ -1070,7 +1070,7 @@ function AdminDashboard({
                       <strong className="font-extrabold text-ink">
                         {planValid && resolvedDays !== null
                           ? resolvedDays === LIFETIME_DAYS
-                            ? "සදාකාලික ප්‍රවේශය"
+                            ? "Lifetime ප්‍රවේශය"
                             : `දින ${resolvedDays}ක්`
                           : "—"}
                       </strong>
@@ -1215,7 +1215,7 @@ function AdminDashboard({
                         </div>
                         <div className="mt-0.5 font-sans text-[0.86rem] font-extrabold text-ink">
                           {result.lifetime
-                            ? "සදාකාලිකයි — කිසිදා අවසන් නොවේ 🎉"
+                            ? "Lifetime — කිසිදා අවසන් නොවේ 🎉"
                             : result.estimatedValidUntil
                               ? `${formatDateTime(result.estimatedValidUntil)} දක්වා`
                               : "Customer සක්‍රීය කරන වේලාවෙන් පසු"}

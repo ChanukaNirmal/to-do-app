@@ -72,7 +72,7 @@ export const SCHEDULE_TEMPLATES: ScheduleTemplate[] = [
   {
     id: "study",
     name: "ඉගෙනුම් දවස",
-    description: "අවධානය තියාගෙන ඉගෙනීමට සැකසූ චක්‍රයක්",
+    description: "අවධානය තියාගෙන ඉගෙනීමට සැකසූ Routine එකක්",
     emoji: "📚",
     blocks: [
       {

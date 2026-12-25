@@ -347,7 +347,7 @@ export function TaskModal({ open, onClose, task = null, defaults }: TaskModalPro
               {task && task.deadlineType === "custom" && customDate === task.dueDate && task.dueDate < today ? (
                 <p className="field-hint text-danger">මේ වැඩේ නියමිත දිනය පහුවෙලා. දිගටම තියාගන්න නම් අලුත් දිනයක් තෝරන්න.</p>
               ) : (
-                <p className="field-hint">විශේෂ දිනයකට හෝ දිගුකාලීන ඉලක්කයකට වැඩ සැලසුම් කරන්න.</p>
+                <p className="field-hint">විශේෂ දිනයකට හෝ දිගුකාලීන Goal එකකට වැඩ සැලසුම් කරන්න.</p>
               )}
             </div>
           ) : null}
@@ -403,7 +403,7 @@ export function TaskModal({ open, onClose, task = null, defaults }: TaskModalPro
             <CalendarClock size={16} className="shrink-0 text-accent" />
             <span>
               මතක් වේ: <span className="font-extrabold">{reminderPreview}</span>
-              {!dueTime ? <span className="font-medium text-muted"> (වේලාවක් නැති නිසා පෙරනිමි වේලාවෙන්)</span> : null}
+              {!dueTime ? <span className="font-medium text-muted"> (වේලාවක් නැති නිසා Default වේලාවෙන්)</span> : null}
             </span>
           </div>
         ) : null}
@@ -418,7 +418,7 @@ export function TaskModal({ open, onClose, task = null, defaults }: TaskModalPro
               [
                 {
                   value: null,
-                  label: "සැකසුම් අනුව",
+                  label: "Default",
                   sub: data.settings.carryOver ? "දැන්: ඔව්" : "දැන්: නෑ",
                 },
                 { value: true, label: "ඔව්, ඊළඟ දවසෙත්", sub: "නිම කරන තුරු" },
@@ -485,8 +485,8 @@ export function TaskModal({ open, onClose, task = null, defaults }: TaskModalPro
           >
             <span className="flex items-center gap-2 text-[0.82rem] font-bold text-ink">
               <Target size={15} className="text-muted" />
-              සටහන් සහ ඉලක්කය
-              {goalId ? <span className="pill bg-brand-soft text-brand">ඉලක්කයකට සම්බන්ධයි</span> : null}
+              සටහන් සහ Goal
+              {goalId ? <span className="pill bg-brand-soft text-brand">Goal එකකට සම්බන්ධයි</span> : null}
             </span>
             <ChevronDown size={17} className={`text-muted transition ${showMore ? "rotate-180" : ""}`} />
           </button>
@@ -494,7 +494,7 @@ export function TaskModal({ open, onClose, task = null, defaults }: TaskModalPro
             <div className="space-y-3.5 border-t border-line px-4 pb-4 pt-3.5">
               <div>
                 <label htmlFor="task-goal" className="mb-1.5 block text-[0.76rem] font-semibold text-muted">
-                  ඉලක්කයකට සම්බන්ධ කරන්න (අමතර)
+                  Goal එකකට සම්බන්ධ කරන්න (අමතර)
                 </label>
                 {data.goals.length > 0 ? (
                   <select
@@ -503,7 +503,7 @@ export function TaskModal({ open, onClose, task = null, defaults }: TaskModalPro
                     value={goalId}
                     onChange={(e) => setGoalId(e.target.value)}
                   >
-                    <option value="">ඉලක්කයකට සම්බන්ධ නැත</option>
+                    <option value="">Goal එකකට සම්බන්ධ නැත</option>
                     {data.goals.map((g) => (
                       <option key={g.id} value={g.id}>
                         {g.title}
@@ -512,7 +512,7 @@ export function TaskModal({ open, onClose, task = null, defaults }: TaskModalPro
                   </select>
                 ) : (
                   <p className="rounded-xl border border-dashed border-line px-3 py-2.5 text-[0.78rem] leading-relaxed text-muted">
-                    තවම ඉලක්ක හදලා නෑ. &ldquo;ඉලක්ක&rdquo; පිටුවෙන් ලොකු ඉලක්කයක් හදලා, එයාට පියවර මේ විදියට එකතු කරන්න පුළුවන්.
+                    තවම Goals හදලා නෑ. &ldquo;Goals&rdquo; පිටුවෙන් ලොකු Goal එකක් හදලා, එයාට පියවර මේ විදියට එකතු කරන්න පුළුවන්.
                   </p>
                 )}
               </div>

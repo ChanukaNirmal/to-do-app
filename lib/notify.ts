@@ -69,7 +69,7 @@ export async function showBrowserNotification(
 export async function sendTestNotification(): Promise<boolean> {
   return showBrowserNotification(
     "DailyWin මතක් කිරීම් සක්‍රීයයි! ✅",
-    "වේලාවට වැඩත් චක්‍ර කොටසුත් මතක් කරගන්න DailyWin දැන් සූදානම්.",
+    "වේලාවට වැඩත් Routine කොටසුත් මතක් කරගන්න DailyWin දැන් සූදානම්.",
     `dailywin-test-${Date.now()}`,
   );
 }

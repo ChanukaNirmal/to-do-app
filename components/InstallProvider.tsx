@@ -223,7 +223,7 @@ function InstallGuide({
             <Check size={28} strokeWidth={2.6} />
           </div>
           <p className="text-[0.92rem] leading-relaxed text-ink">
-            ඔබ දැන් DailyWin home screen එකෙන්, offline වුණත් පාවිච්චි කරන්න පුළුවන්. දිගටම ඔබේ දවසේ රිද්මය රැකගන්න!
+            ඔබ දැන් DailyWin home screen එකෙන්, offline වුණත් පාවිච්චි කරන්න පුළුවන්. දිගටම ඔබේ Daily Flow රැකගන්න!
           </p>
         </div>
       ) : (
@@ -231,7 +231,7 @@ function InstallGuide({
           <div className="mb-4 flex items-center gap-3 rounded-2xl bg-surface-2 p-3.5">
             <LogoMark size={48} />
             <div className="min-w-0">
-              <div className="font-display text-[0.98rem] font-extrabold text-ink">DailyWin — දවසේ රිද්මය</div>
+              <div className="font-display text-[0.98rem] font-extrabold text-ink">DailyWin — Daily Flow</div>
               <div className="mt-0.5 text-[0.78rem] leading-relaxed text-muted">
                 Install කළාම browser tab එකක් නැතුව, සැබෑ app එකක් වගේ වේලාවට මතක් කිරීම් ලැබෙනවා.
               </div>
@@ -328,7 +328,7 @@ function InstallGuide({
           <div className="mt-4 flex items-start gap-2 rounded-xl border border-line px-3.5 py-3 text-[0.78rem] leading-relaxed text-muted">
             <Plus size={15} className="mt-0.5 shrink-0" />
             <span>
-              Install කරපු පසුත් ඔබේ කාර්යයන්, ඉලක්ක සහ චක්‍රය මේ උපාංගයේම ආරක්ෂිතව ගබඩා වෙනවා. {isIOS ? "iPhone එකේ Safari වලින් install කරන්න." : isAndroid ? "Android එකේ Chrome වලින් install කරන්න." : "Desktop Chrome හෝ Edge වලින් install කරන්න."}
+              Install කරපු පසුත් ඔබේ කාර්යයන්, Goals සහ Routine මේ උපාංගයේම ආරක්ෂිතව ගබඩා වෙනවා. {isIOS ? "iPhone එකේ Safari වලින් install කරන්න." : isAndroid ? "Android එකේ Chrome වලින් install කරන්න." : "Desktop Chrome හෝ Edge වලින් install කරන්න."}
             </span>
           </div>
         </>

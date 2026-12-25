@@ -137,10 +137,10 @@ export function ScheduleBlockModal({ open, onClose, block = null, defaultDateKey
     };
     if (block) {
       updateBlock(block.id, input);
-      toast("චක්‍ර කොටස යාවත්කාලීන කළා ✅", { kind: "success" });
+      toast("Routine කොටස යාවත්කාලීන කළා ✅", { kind: "success" });
     } else {
       addBlock(input);
-      toast("අලුත් චක්‍ර කොටස එකතු කළා ✨", { kind: "success" });
+      toast("අලුත් Routine කොටස එකතු කළා ✨", { kind: "success" });
     }
     onClose();
   }
@@ -151,8 +151,8 @@ export function ScheduleBlockModal({ open, onClose, block = null, defaultDateKey
     <Modal
       open={open}
       onClose={onClose}
-      eyebrow={block ? "චක්‍ර කොටස වෙනස් කරන්න" : "දෛනික චක්‍රය"}
-      title={block ? "කොටසේ විස්තර" : "අලුත් චක්‍ර කොටසක්"}
+      eyebrow={block ? "Routine කොටස වෙනස් කරන්න" : "Daily Routine"}
+      title={block ? "කොටසේ විස්තර" : "අලුත් Routine කොටසක්"}
       size="lg"
       footer={
         deleting ? (
@@ -168,7 +168,7 @@ export function ScheduleBlockModal({ open, onClose, block = null, defaultDateKey
                 onClick={() => {
                   if (!block) return;
                   deleteBlock(block.id);
-                  toast("චක්‍ර කොටස මකා දැමුවා", { kind: "info" });
+                  toast("Routine කොටස මකා දැමුවා", { kind: "info" });
                   onClose();
                 }}
               >
@@ -194,7 +194,7 @@ export function ScheduleBlockModal({ open, onClose, block = null, defaultDateKey
               අවලංගු
             </button>
             <button type="submit" form="block-form" className="btn btn-primary">
-              {block ? "වෙනස්කම් සුරකින්න" : "චක්‍රයට එකතු කරන්න"}
+              {block ? "වෙනස්කම් සුරකින්න" : "Routine එකට එකතු කරන්න"}
             </button>
           </div>
         )
@@ -311,7 +311,7 @@ export function ScheduleBlockModal({ open, onClose, block = null, defaultDateKey
           <p className="field-hint">
             {days.length === 0
               ? "දිනයක් තෝරන්න."
-              : `මේ කොටස ${weekdaySetLabel(days)} නැවත නැවතත් ස්වයංක්‍රීයව චක්‍රයට එනවා.`}
+              : `මේ කොටස ${weekdaySetLabel(days)} නැවත නැවතත් ස්වයංක්‍රීයව Routine එකට එනවා.`}
           </p>
         </div>
 

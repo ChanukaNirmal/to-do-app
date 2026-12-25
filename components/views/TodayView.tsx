@@ -168,8 +168,8 @@ export function TodayView({
             {done === 0
               ? "අදට පොඩි පියවරක් තැබුවොත් ඇති. පටන් ගමු!"
               : done >= target
-                ? "අද ඉලක්කය සම්පූර්ණයි. ඉතුරු දවසත් හොඳින් ගෙනියන්න!"
-                : "ඔයාගේ රිද්මය ඔයාගේ අතේ. ඊළඟ පියවර තියන්න."}
+                ? "අද Target එක සම්පූර්ණයි. ඉතුරු දවසත් හොඳින් ගෙනියන්න!"
+                : "ඔයාගේ Flow එක ඔයාගේ අතේ. ඊළඟ පියවර තියන්න."}
           </p>
         </div>
         <button type="button" className="btn btn-ghost btn-sm self-start sm:self-auto" onClick={onOpenSummary}>
@@ -185,7 +185,7 @@ export function TodayView({
             <div className="min-w-0">
               <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[0.72rem] font-bold text-white/85 backdrop-blur-sm">
                 <Flame size={13} className="text-[#ffbe72]" />
-                අදේ ඉලක්කය · දිනකට වැඩ {target}ක්
+                Today Missions · දිනකට වැඩ {target}ක්
               </div>
               <div className="flex items-end gap-2">
                 <span className="font-sans text-[2.65rem] font-extrabold leading-none tracking-[-0.04em] text-white sm:text-[3.2rem]">
@@ -196,11 +196,11 @@ export function TodayView({
               <p className="mt-2.5 max-w-[26rem] text-[0.9rem] font-semibold leading-relaxed text-white/90">
                 {done >= target
                   ? done === target
-                    ? "ඉලක්කය සම්පූර්ණයි! තවත් වැඩයක් කළොත් ඒක බෝනස් එකක්. 🎉"
-                    : "ඔයා අදේ ඉලක්කය පැනලා ගියා! මේ ශක්තිය හෙටත් රැකගන්න. 🚀"
+                    ? "Target එක සම්පූර්ණයි! තවත් වැඩයක් කළොත් ඒක බෝනස් එකක්. 🎉"
+                    : "ඔයා Today Missions ඉක්මවා ගියා! මේ ශක්තිය හෙටත් රැකගන්න. 🚀"
                   : done === 0
-                    ? `ඉලක්කයට තව වැඩ ${remaining}ක්. පළවෙනි පියවර පොඩියි — දැන්ම පටන් ගන්න.`
-                    : `ඉලක්කයට තව වැඩ ${remaining}ක් ඉතිරියි. ඔයාට පුළුවන් — දිගටම යමු!`}
+                    ? `Target එකට තව වැඩ ${remaining}ක්. පළවෙනි පියවර පොඩියි — දැන්ම පටන් ගන්න.`
+                    : `Target එකට තව වැඩ ${remaining}ක් ඉතිරියි. ඔයාට පුළුවන් — දිගටම යමු!`}
               </p>
             </div>
 
@@ -229,7 +229,7 @@ export function TodayView({
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[0.76rem] font-bold text-white/90">
               <Flame size={14} className={streak > 0 ? "text-[#ffbe72]" : "text-white/55"} />
-              {streak > 0 ? `දින ${streak}ක අඛණ්ඩතාව` : "අද ඉලක්කයෙන් streak එක පටන් ගන්න"}
+              {streak > 0 ? `දින ${streak}ක අඛණ්ඩතාව` : "අද Target එකෙන් streak එක පටන් ගන්න"}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[0.76rem] font-bold text-white/90">
               <CalendarCheck2 size={14} className="text-white/70" />
@@ -250,7 +250,7 @@ export function TodayView({
               onClick={() => onGoView("schedule")}
               className="text-[0.75rem] font-bold text-brand transition hover:underline"
             >
-              චක්‍රය බලන්න
+              Routine බලන්න
             </button>
           </div>
 
@@ -301,12 +301,12 @@ export function TodayView({
               <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-accent-soft text-accent">
                 <CalendarDays size={21} />
               </div>
-              <h3 className="text-[0.98rem] font-extrabold text-ink">දවසට රිද්මයක් දෙන්න</h3>
+              <h3 className="text-[0.98rem] font-extrabold text-ink">දවසට Daily Routine එකක් දෙන්න</h3>
               <p className="mt-1.5 text-[0.82rem] leading-relaxed text-muted">
-                දෛනික චක්‍රයක් හදලා, ඒක සතියපුරාම නැවත නැවත ක්‍රියාත්මක වෙන්න සලස්වන්න.
+                Daily Routine එකක් හදලා, ඒක සතියපුරාම නැවත නැවත ක්‍රියාත්මක වෙන්න සලස්වන්න.
               </p>
               <button type="button" className="btn btn-soft btn-sm mt-4" onClick={() => onGoView("schedule")}>
-                චක්‍රය සාදන්න
+                Routine සාදන්න
                 <ArrowRight size={14} />
               </button>
             </div>
@@ -315,9 +315,9 @@ export function TodayView({
               <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-brand">
                 <CheckCircle2 size={21} />
               </div>
-              <h3 className="text-[0.98rem] font-extrabold text-ink">අදට තව චක්‍ර කොටස් නැත</h3>
+              <h3 className="text-[0.98rem] font-extrabold text-ink">අදට තව Routine කොටස් නැත</h3>
               <p className="mt-1.5 text-[0.82rem] leading-relaxed text-muted">
-                අදේ චක්‍රය අවසන්. ඔයාගේ දෛනික චක්‍රය හෙටත් එලෙසම දිගටම ක්‍රියාත්මක වේ.
+                අදේ Routine අවසන්. ඔයාගේ Daily Routine හෙටත් එලෙසම දිගටම ක්‍රියාත්මක වේ.
               </p>
             </div>
           )}
@@ -467,7 +467,7 @@ export function TodayView({
               ) : (
                 <EmptyTasks
                   title="විශේෂ දිනයකට වැඩ තවම නෑ"
-                  text="විභාගයක්, උපන් දිනයක් හෝ ලොකු ඉලක්කයක් වගේ නියමිත දිනයක් තියෙන වැඩ මෙතනට එකතු කරන්න."
+                  text="විභාගයක්, උපන් දිනයක් හෝ ලොකු Goal එකක් වගේ නියමිත දිනයක් තියෙන වැඩ මෙතනට එකතු කරන්න."
                   actionLabel="විශේෂ දිනයක වැඩක් එකතු කරන්න"
                   onAction={() =>
                     onOpenTaskModal({
@@ -482,7 +482,7 @@ export function TodayView({
               allPending.length === 0 && allDone.length === 0 ? (
                 <EmptyTasks
                   title="ලැයිස්තුව තවම හිස්"
-                  text="පළවෙනි වැඩේ එකතු කරලා ඔයාගේ දවසේ රිද්මය පටන් ගන්න."
+                  text="පළවෙනි වැඩේ එකතු කරලා ඔයාගේ දවසේ Flow එක පටන් ගන්න."
                   actionLabel="වැඩක් එකතු කරන්න"
                   onAction={() => onOpenTaskModal()}
                 />
@@ -567,8 +567,8 @@ export function TodayView({
           <section className="card p-5">
             <div className="mb-3 flex items-center justify-between">
               <div>
-                <h3 className="font-display text-[0.98rem] font-extrabold text-ink">මේ සතියේ රිද්මය</h3>
-                <p className="mt-0.5 text-[0.75rem] text-muted">දිනපතා ඉලක්කය {target}ක්</p>
+                <h3 className="font-display text-[0.98rem] font-extrabold text-ink">මේ සතියේ Flow එක</h3>
+                <p className="mt-0.5 text-[0.75rem] text-muted">Today Missions · {target}ක්</p>
               </div>
               <button
                 type="button"
@@ -615,8 +615,8 @@ export function TodayView({
             </div>
             <p className="mt-3 rounded-xl bg-surface-2 px-3 py-2 text-[0.76rem] font-semibold leading-relaxed text-muted">
               {insights.weekTotal >= insights.weeklyTarget
-                ? "සතියේ ඉලක්කයත් සම්පූර්ණයි! අඛණ්ඩතාවයේ රජකම ඔයාටයි. 🏆"
-                : `සතියේ ඉලක්කය ${insights.weeklyTarget}ක්. තව ${Math.max(0, insights.weeklyTarget - insights.weekTotal)}ක් ඉතිරියි — පියවරෙන් පියවර යමු.`}
+                ? "සතියේ Target එකත් සම්පූර්ණයි! අඛණ්ඩතාවයේ රජකම ඔයාටයි. 🏆"
+                : `සතියේ Target ${insights.weeklyTarget}ක්. තව ${Math.max(0, insights.weeklyTarget - insights.weekTotal)}ක් ඉතිරියි — පියවරෙන් පියවර යමු.`}
             </p>
           </section>
         </aside>

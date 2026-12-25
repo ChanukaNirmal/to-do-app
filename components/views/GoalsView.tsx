@@ -53,13 +53,13 @@ export function GoalsView({ nowMs, onOpenTaskModal }: GoalsViewProps) {
         <div>
           <div className="eyebrow mb-1.5 flex items-center gap-1.5">
             <Target size={13} />
-            ඉලක්ක · පියවරෙන් පියවර
+            Goals · පියවරෙන් පියවර
           </div>
           <h1 className="font-display text-[1.65rem] font-extrabold leading-tight tracking-[-0.015em] text-ink sm:text-[2rem]">
-            ඉලක්ක
+            Goals
           </h1>
           <p className="mt-1.5 max-w-[40rem] text-[0.88rem] leading-relaxed text-muted">
-            ලොකු ඉලක්කයක් පොඩි වැඩවලට කඩලා, එකින් එක නිම කරන්න. ඉලක්කයට තව කොච්චර දුරද කියලා මෙතනින් බලාගන්න — හැම පියවරක්ම වැදගත්.
+            ලොකු Goal එකක් පොඩි වැඩවලට කඩලා, එකින් එක නිම කරන්න. Goal එකට තව කොච්චර දුරද කියලා මෙතනින් බලාගන්න — හැම පියවරක්ම වැදගත්.
           </p>
         </div>
         <button
@@ -68,7 +68,7 @@ export function GoalsView({ nowMs, onOpenTaskModal }: GoalsViewProps) {
           onClick={() => setGoalModal({ open: true, goal: null })}
         >
           <Plus size={16} />
-          නව ඉලක්කයක්
+          නව Goal එකක්
         </button>
       </div>
 
@@ -77,7 +77,7 @@ export function GoalsView({ nowMs, onOpenTaskModal }: GoalsViewProps) {
           <section className="card grid grid-cols-3 divide-x divide-line p-1.5 sm:p-2">
             <div className="px-3 py-3 text-center sm:py-4">
               <div className="font-sans text-[1.5rem] font-extrabold leading-none text-ink">{data.goals.length}</div>
-              <div className="mt-1.5 text-[0.72rem] font-bold text-muted">මුළු ඉලක්ක</div>
+              <div className="mt-1.5 text-[0.72rem] font-bold text-muted">මුළු Goals</div>
             </div>
             <div className="px-3 py-3 text-center sm:py-4">
               <div className="font-sans text-[1.5rem] font-extrabold leading-none text-brand">{completedRows.length}</div>
@@ -117,9 +117,9 @@ export function GoalsView({ nowMs, onOpenTaskModal }: GoalsViewProps) {
               <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-[20px] bg-brand-soft text-brand">
                 <Trophy size={26} />
               </div>
-              <h2 className="font-display text-[1.1rem] font-extrabold text-ink">හැම ඉලක්කයක්ම සම්පූර්ණයි! 🏆</h2>
+              <h2 className="font-display text-[1.1rem] font-extrabold text-ink">හැම Goal එකම සම්පූර්ණයි! 🏆</h2>
               <p className="mt-1.5 max-w-[26rem] text-[0.85rem] leading-relaxed text-muted">
-                නියමයි! දැන් ඊළඟ ලොකු සිහිනයට පියවර තබන්න. අලුත් ඉලක්කයක් හදලා ආරම්භ කරන්න.
+                නියමයි! දැන් ඊළඟ ලොකු සිහිනයට පියවර තබන්න. අලුත් Goal එකක් හදලා ආරම්භ කරන්න.
               </p>
             </div>
           )}
@@ -128,7 +128,7 @@ export function GoalsView({ nowMs, onOpenTaskModal }: GoalsViewProps) {
             <div>
               <div className="mb-2.5 flex items-center gap-2">
                 <Trophy size={16} className="text-accent" />
-                <h2 className="font-display text-[1rem] font-extrabold text-ink">සම්පූර්ණ කළ ඉලක්ක</h2>
+                <h2 className="font-display text-[1rem] font-extrabold text-ink">සම්පූර්ණ කළ Goals</h2>
                 <span className="pill bg-brand-soft text-brand">{completedRows.length}</span>
                 <span className="h-px flex-1 bg-line" />
               </div>
@@ -165,12 +165,12 @@ export function GoalsView({ nowMs, onOpenTaskModal }: GoalsViewProps) {
                 <Target size={27} />
               </div>
               <h2 className="font-display text-[1.3rem] font-extrabold leading-snug text-ink sm:text-[1.5rem]">
-                ලොකු ඉලක්කයක් හිතුවාද?
+                ලොකු Goal එකක් හිතුවාද?
                 <br />
                 ඒක පොඩි පියවරවලට කඩමු.
               </h2>
               <p className="mt-3 max-w-[30rem] text-[0.9rem] leading-relaxed text-muted">
-                ඉලක්කයක් හදලා, ඒකට අවශ්‍ය වැඩ ටික පියවර විදියට එකතු කරන්න. එක පියවරක් නිම කරන හැම වතාවකම, ඉලක්කයට තව කොච්චර දුරද කියලා ඔයාට පේනවා. පොඩි පියවර එකතු වෙලා ලොකු දිනුමක් වෙනවා.
+                Goal එකක් හදලා, ඒකට අවශ්‍ය වැඩ ටික පියවර විදියට එකතු කරන්න. එක පියවරක් නිම කරන හැම වතාවකම, Goal එකට තව කොච්චර දුරද කියලා ඔයාට පේනවා. පොඩි පියවර එකතු වෙලා ලොකු දිනුමක් වෙනවා.
               </p>
               <button
                 type="button"
@@ -178,7 +178,7 @@ export function GoalsView({ nowMs, onOpenTaskModal }: GoalsViewProps) {
                 onClick={() => setGoalModal({ open: true, goal: null })}
               >
                 <Plus size={17} />
-                පළවෙනි ඉලක්කය හදන්න
+                පළවෙනි Goal එක හදන්න
               </button>
             </div>
             <div className="relative flex flex-col justify-center gap-3 border-t border-line bg-surface-2 p-6 sm:p-8 lg:border-l lg:border-t-0">
@@ -198,7 +198,7 @@ export function GoalsView({ nowMs, onOpenTaskModal }: GoalsViewProps) {
                 </div>
               ))}
               <p className="mt-1 text-[0.76rem] leading-relaxed text-muted">
-                ඔයාගේ ඉලක්කයට ගැලපෙන විදියට වෙනස් කරගන්න — මේවා නිකම්ම උදාහරණ පමණයි.
+                ඔයාගේ Goal එකට ගැලපෙන විදියට වෙනස් කරගන්න — මේවා නිකම්ම උදාහරණ පමණයි.
               </p>
             </div>
           </div>
@@ -307,14 +307,14 @@ function GoalCard({
         </div>
         <p className="mt-2 text-[0.79rem] leading-relaxed text-muted">
           {progress.complete
-            ? "ඉලක්කය සම්පූර්ණයි! ඔයා නියම කරලා තියෙනවා. 🎉"
+            ? "Goal එක සම්පූර්ණයි! ඔයා නියම කරලා තියෙනවා. 🎉"
             : progress.total === 0
-              ? "පළවෙනි පියවර එකතු කරලා ඉලක්කයට තව කොච්චර දුරද කියලා බලාගන්න."
+              ? "පළවෙනි පියවර එකතු කරලා Goal එකට තව කොච්චර දුරද කියලා බලාගන්න."
               : progress.overdue
-                ? `ඉලක්කයට තව පියවර ${progress.pending.length}ක් ඉතිරියි. දවස පහුවුණත් ගමන නවත්තන්න එපා — අද එක පියවරකින් පටන් ගන්න.`
+                ? `Goal එකට තව පියවර ${progress.pending.length}ක් ඉතිරියි. දවස පහුවුණත් ගමන නවත්තන්න එපා — අද එක පියවරකින් පටන් ගන්න.`
                 : progress.pending.length === 0
-                  ? "ඉතිරි පියවර නෑ — ඉලක්කය ළඟයි!"
-                  : `ඉලක්කයට තව පියවර ${progress.pending.length}ක්. දවසකට එකක් හෝ දෙකක් නිම කළොත් ඉලක්කය ළඟයි!`}
+                  ? "ඉතිරි පියවර නෑ — Goal එක ළඟයි!"
+                  : `Goal එකට තව පියවර ${progress.pending.length}ක්. දවසකට එකක් හෝ දෙකක් නිම කළොත් Goal එක ළඟයි!`}
         </p>
       </div>
 

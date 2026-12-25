@@ -2,11 +2,11 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 const SITE_DESCRIPTION =
-  "DailyWin — සිංහල භාෂාවෙන් ඔබේ දවස සැලසුම් කරන්න. වැඩ, දෛනික චක්‍ර, ඉලක්ක, ප්‍රගතිය සහ මතක් කිරීම් එකම ලස්සන තැනක.";
+  "DailyWin — සිංහල භාෂාවෙන් ඔබේ දවස සැලසුම් කරන්න. වැඩ, Daily Routines, Goals, ප්‍රගතිය සහ මතක් කිරීම් එකම ලස්සන තැනක.";
 
 export const metadata: Metadata = {
   title: {
-    default: "DailyWin — දවසේ රිද්මය",
+    default: "DailyWin — Daily Flow",
     template: "%s · DailyWin",
   },
   description: SITE_DESCRIPTION,
@@ -46,7 +46,7 @@ export const viewport: Viewport = {
   ],
 };
 
-const THEME_INIT = `(function(){try{var pref=null;try{var raw=localStorage.getItem("dailywin-app-v1");if(raw){var d=JSON.parse(raw);if(d&&d.settings&&(d.settings.theme==="light"||d.settings.theme==="dark"||d.settings.theme==="system"))pref=d.settings.theme;}}catch(e){}if(!pref){try{var t=localStorage.getItem("dailywin-theme");if(t==="light"||t==="dark"||t==="system")pref=t;}catch(e){}}pref=pref||"system";var dark=pref==="dark"||(pref==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=dark?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}})();`;
+const THEME_INIT = `(function(){try{var pref=null;try{var raw=localStorage.getItem("dailywin-app-v1");if(raw){var d=JSON.parse(raw);if(d&&d.settings&&(d.settings.theme==="light"||d.settings.theme==="dark"||d.settings.theme==="system"))pref=d.settings.theme;}}catch(e){}if(!pref){try{var t=localStorage.getItem("dailywin-theme");if(t==="light"||t==="dark"||t==="system")pref=t;}catch(e){}}pref=pref||"light";var dark=pref==="dark"||(pref==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=dark?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}})();`;
 
 const PWA_INIT = `window.addEventListener("beforeinstallprompt",function(event){event.preventDefault();window.__deferredInstallPrompt=event;try{window.dispatchEvent(new Event("dailywin-install-ready"));}catch(e){}});window.addEventListener("appinstalled",function(){window.__deferredInstallPrompt=null;try{window.dispatchEvent(new Event("dailywin-installed"));}catch(e){}});if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}`;
 

@@ -56,11 +56,11 @@ export function GoalModal({ open, onClose, goal = null }: GoalModalProps) {
     e.preventDefault();
     const cleanTitle = title.trim();
     if (!cleanTitle) {
-      setError("ඉලක්කයේ නම ලියන්න.");
+      setError("Goal එකේ නම ලියන්න.");
       return;
     }
     if (!targetDate) {
-      setError("ඉලක්කයට අවසන් වන දිනයක් තෝරන්න.");
+      setError("Goal එකට අවසන් වන දිනයක් තෝරන්න.");
       return;
     }
     const keepingOriginalPast = Boolean(goal) && targetDate === goal!.targetDate;
@@ -70,10 +70,10 @@ export function GoalModal({ open, onClose, goal = null }: GoalModalProps) {
     }
     if (goal) {
       updateGoal(goal.id, { title: cleanTitle, motivation: motivation.trim(), targetDate, category });
-      toast("ඉලක්කය යාවත්කාලීන කළා ✅", { kind: "success" });
+      toast("Goal එක යාවත්කාලීන කළා ✅", { kind: "success" });
     } else {
       addGoal({ title: cleanTitle, motivation: motivation.trim(), targetDate, category });
-      toast("අලුත් ඉලක්කයක්! පියවරෙන් පියවර යමු 🎯", { kind: "success" });
+      toast("අලුත් Goal එකක්! පියවරෙන් පියවර යමු 🎯", { kind: "success" });
     }
     onClose();
   }
@@ -90,14 +90,14 @@ export function GoalModal({ open, onClose, goal = null }: GoalModalProps) {
     <Modal
       open={open}
       onClose={onClose}
-      eyebrow={goal ? "ඉලක්කය වෙනස් කරන්න" : "අලුත් ඉලක්කයක්"}
-      title={goal ? "ඉලක්කයේ විස්තර" : "මොකක්ද ඔයා ජයගන්න හිතන් ඉන්නේ?"}
+      eyebrow={goal ? "Goal එක වෙනස් කරන්න" : "අලුත් Goal එකක්"}
+      title={goal ? "Goal එකේ විස්තර" : "මොකක්ද ඔයා ජයගන්න හිතන් ඉන්නේ?"}
       size="md"
       footer={
         deleting ? (
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-[0.83rem] font-semibold leading-relaxed text-ink">
-              ඉලක්කය මකන්නද? සම්බන්ධ වැඩ ඉවත් නොවේ — ඒවා සාමාන්‍ය වැඩ ලෙස ඉතුරු වේ.
+              Goal එක මකන්නද? සම්බන්ධ වැඩ ඉවත් නොවේ — ඒවා සාමාන්‍ය වැඩ ලෙස ඉතුරු වේ.
             </p>
             <div className="flex shrink-0 gap-2">
               <button type="button" className="btn btn-ghost btn-sm flex-1 sm:flex-none" onClick={() => setConfirmDelete(false)}>
@@ -109,7 +109,7 @@ export function GoalModal({ open, onClose, goal = null }: GoalModalProps) {
                 onClick={() => {
                   if (!goal) return;
                   deleteGoal(goal.id);
-                  toast("ඉලක්කය මකා දැමුවා", { kind: "info" });
+                  toast("Goal එක මකා දැමුවා", { kind: "info" });
                   onClose();
                 }}
               >
@@ -124,7 +124,7 @@ export function GoalModal({ open, onClose, goal = null }: GoalModalProps) {
                 type="button"
                 className="btn btn-danger-soft btn-sm px-3"
                 onClick={() => setConfirmDelete(true)}
-                aria-label="ඉලක්කය මකන්න"
+                aria-label="Goal එක මකන්න"
               >
                 <Trash2 size={15} />
                 මකන්න
@@ -135,7 +135,7 @@ export function GoalModal({ open, onClose, goal = null }: GoalModalProps) {
               අවලංගු
             </button>
             <button type="submit" form="goal-form" className="btn btn-primary">
-              {goal ? "වෙනස්කම් සුරකින්න" : "ඉලක්කය හදන්න"}
+              {goal ? "වෙනස්කම් සුරකින්න" : "Goal එක හදන්න"}
             </button>
           </div>
         )
@@ -144,7 +144,7 @@ export function GoalModal({ open, onClose, goal = null }: GoalModalProps) {
       <form id="goal-form" onSubmit={handleSubmit} className="space-y-5 pt-1" noValidate>
         <div>
           <label htmlFor="goal-title" className="field-label">
-            ඉලක්කය
+            Goal
           </label>
           <input
             id="goal-title"
@@ -176,13 +176,13 @@ export function GoalModal({ open, onClose, goal = null }: GoalModalProps) {
             onChange={(e) => setMotivation(e.target.value)}
             maxLength={500}
           />
-          <p className="field-hint">මේක ඉලක්කයේ කාඩ්පතේ පෙන්වයි — අමාරු දවස්වල ඔයාට ශක්තියක් වේවි.</p>
+          <p className="field-hint">මේක Goal එකේ කාඩ්පතේ පෙන්වයි — අමාරු දවස්වල ඔයාට ශක්තියක් වේවි.</p>
         </div>
 
         <div>
           <label htmlFor="goal-date" className="field-label flex items-center gap-1.5">
             <CalendarDays size={14} className="text-muted" />
-            ඉලක්කයට අවසන් විය යුතු දිනය
+            Goal එකට අවසන් විය යුතු දිනය
           </label>
           <input
             id="goal-date"
@@ -220,7 +220,7 @@ export function GoalModal({ open, onClose, goal = null }: GoalModalProps) {
         <div>
           <span className="field-label flex items-center gap-1.5">
             <Flag size={14} className="text-muted" />
-            ඉලක්කයේ වර්ණය
+            Goal එකේ වර්ණය
           </span>
           <div className="flex flex-wrap gap-2">
             {COLOR_OPTIONS.map((c) => {

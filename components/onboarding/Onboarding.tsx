@@ -27,7 +27,7 @@ import { SCHEDULE_TEMPLATES } from "@/lib/templates";
 import type { ThemePref } from "@/lib/types";
 import { celebrate } from "@/lib/celebrate";
 
-const STEPS = ["සාදරයෙන් පිළිගන්නවා", "ඔයා ගැන", "දවසේ රිද්මය"] as const;
+const STEPS = ["සාදරයෙන් පිළිගන්නවා", "ඔයා ගැන", "Daily Flow"] as const;
 
 type TemplateChoice = string | "none";
 
@@ -39,18 +39,18 @@ const FEATURES = [
   },
   {
     icon: Repeat2,
-    title: "සතියපුරා දුවන චක්‍රය",
+    title: "සතියපුරා දුවන Routine",
     text: "දවසේ කාල කොටස් එක පාරක් සැලසුම් කරන්න — ඒවා සතියෙන් සතියට නැවත එනවා.",
   },
   {
     icon: Target,
-    title: "ඉලක්ක සහ ප්‍රගතිය",
-    text: "ලොකු ඉලක්ක පියවරවලට කඩලා, අඛණ්ඩතාවය සහ දිනුම් නිරීක්ෂණය කරන්න.",
+    title: "Goals සහ ප්‍රගතිය",
+    text: "ලොකු Goals පියවරවලට කඩලා, අඛණ්ඩතාවය සහ දිනුම් නිරීක්ෂණය කරන්න.",
   },
   {
     icon: BellRing,
     title: "වේලාවට මතක් කිරීම්",
-    text: "වැඩ සහ චක්‍ර කොටස් වේලාවට මතක් කරගන්න — දවස අවසානයේ සාරාංශයත් එනවා.",
+    text: "වැඩ සහ Routine කොටස් වේලාවට මතක් කරගන්න — දවස අවසානයේ සාරාංශයත් එනවා.",
   },
 ] as const;
 
@@ -72,7 +72,7 @@ export function Onboarding() {
   const [step, setStep] = useState(0);
   const [name, setName] = useState(data.settings.name);
   const [target, setTarget] = useState(data.settings.dailyTarget || 3);
-  const [theme, setTheme] = useState<ThemePref>(data.settings.theme || "system");
+  const [theme, setTheme] = useState<ThemePref>(data.settings.theme || "light");
   const [templateId, setTemplateId] = useState<TemplateChoice>("balanced");
   const [finishing, setFinishing] = useState(false);
 
@@ -134,7 +134,7 @@ export function Onboarding() {
 
       <div className="relative mx-auto flex min-h-dvh w-full max-w-3xl flex-col px-4 pb-8 pt-5 sm:px-6 sm:pt-7">
         <header className="flex items-center justify-between gap-3">
-          <Brand size={38} subtitle="දවසේ රිද්මය" />
+          <Brand size={38} subtitle="Daily Flow" />
           <span className="pill border border-line bg-surface/80 text-brand shadow-[var(--card-shadow)] backdrop-blur">
             <Sparkles size={13} className="text-accent" />
             දින 3ක් නොමිලේ
@@ -171,12 +171,12 @@ export function Onboarding() {
                   DailyWin — සිංහල දෛනික සැලස්මක්
                 </div>
                 <h1 className="font-display text-[1.75rem] font-extrabold leading-[1.35] tracking-[-0.01em] text-white sm:text-[2.35rem] sm:leading-[1.3]">
-                  ඔබේ දවස. ඔබේ රිද්මය.
+                  ඔබේ දවස. ඔබේ Flow එක.
                   <br />
                   <span className="text-[#FFC98A]">ඔබේ ජයග්‍රහණ.</span>
                 </h1>
                 <p className="mt-4 max-w-[34rem] text-[0.92rem] leading-relaxed text-white/85 sm:text-[0.98rem]">
-                  අද කරන්න ඕනේ දේවල් ලියලා, ටික් එක දාලා ඉවර කරන්න. ඔබේ දවසේ කාල කොටස් සතියපුරා නැවත නැවත චක්‍රයක් විදියට දුවන්න දෙන්න. සෑම පියවරකදීම ඔබව ඉදිරියට තල්ලු කරන DailyWin ඔබ සමඟ.
+                  අද කරන්න ඕනේ දේවල් ලියලා, ටික් එක දාලා ඉවර කරන්න. ඔබේ දවසේ කාල කොටස් සතියපුරා නැවත නැවත Routine එකක් විදියට දුවන්න දෙන්න. සෑම පියවරකදීම ඔබව ඉදිරියට තල්ලු කරන DailyWin ඔබ සමඟ.
                 </p>
                 <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   {FEATURES.map((f) => {
@@ -204,7 +204,7 @@ export function Onboarding() {
                   <ShieldCheck size={20} />
                 </div>
                 <p className="text-[0.82rem] leading-relaxed text-muted">
-                  <strong className="font-bold text-ink">දින 3ක් සම්පූර්ණයෙන්ම නොමිලේ.</strong> ඊට පස්සේ දිගටම පාවිච්චි කරන්න Rs 50 පමණක් වන reload එකක් සමඟ ලබාගන්න approval key එකක්. ඔබේ වැඩ, ඉලක්ක සහ චක්‍ර මේ උපාංගයේම ආරක්ෂිතව ඉතිරි වේ.
+                  <strong className="font-bold text-ink">දින 3ක් සම්පූර්ණයෙන්ම නොමිලේ.</strong> ඊට පස්සේ දිගටම පාවිච්චි කරන්න Rs 50 පමණක් වන reload එකක් සමඟ ලබාගන්න approval key එකක්. ඔබේ වැඩ, Goals සහ Routines මේ උපාංගයේම ආරක්ෂිතව ඉතිරි වේ.
                 </p>
               </div>
             </section>
@@ -239,12 +239,12 @@ export function Onboarding() {
               <div className="card p-5 sm:p-6">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <div className="eyebrow mb-1">දිනපතා ඉලක්කය</div>
+                    <div className="eyebrow mb-1">Today Missions</div>
                     <h3 className="font-display text-[1.12rem] font-extrabold text-ink">
                       දවසකට වැඩ කීයක් නිම කරන්නද?
                     </h3>
                     <p className="mt-1 max-w-[22rem] text-[0.82rem] leading-relaxed text-muted">
-                      ඉලක්කය සම්පූර්ණ කරන හැම දවසකින්ම ඔබේ අඛණ්ඩතාවය (streak) වැඩි වේ. පස්සේ සැකසුම්වලින් වෙනස් කරගන්න පුළුවන්.
+                      Target එක සම්පූර්ණ කරන හැම දවසකින්ම ඔබේ අඛණ්ඩතාවය (streak) වැඩි වේ. පස්සේ සැකසුම්වලින් වෙනස් කරගන්න පුළුවන්.
                     </p>
                   </div>
                   <div className="flex shrink-0 items-center justify-center gap-3 self-start rounded-[22px] border border-line bg-surface-2 p-2 sm:self-center">
@@ -252,7 +252,7 @@ export function Onboarding() {
                       type="button"
                       className="icon-btn h-11 w-11 border border-line bg-surface text-ink"
                       onClick={() => setTarget((v) => Math.max(1, v - 1))}
-                      aria-label="ඉලක්කය අඩු කරන්න"
+                      aria-label="Target අඩු කරන්න"
                     >
                       <Minus size={18} />
                     </button>
@@ -266,7 +266,7 @@ export function Onboarding() {
                       type="button"
                       className="icon-btn h-11 w-11 border border-line bg-surface text-ink"
                       onClick={() => setTarget((v) => Math.min(20, v + 1))}
-                      aria-label="ඉලක්කය වැඩි කරන්න"
+                      aria-label="Target වැඩි කරන්න"
                     >
                       <Plus size={18} />
                     </button>
@@ -332,12 +332,12 @@ export function Onboarding() {
           {step === 2 ? (
             <section className="animate-enter space-y-4">
               <div className="card p-5 sm:p-6">
-                <div className="eyebrow mb-1">දවසේ රිද්මය</div>
+                <div className="eyebrow mb-1">Daily Flow</div>
                 <h2 className="font-display text-[1.35rem] font-extrabold leading-snug text-ink sm:text-[1.55rem]">
-                  ආදර්ශ චක්‍රයකින් පටන් ගමුද?
+                  Template එකකින් පටන් ගමුද?
                 </h2>
                 <p className="mt-1.5 text-[0.85rem] leading-relaxed text-muted">
-                  චක්‍රයක් තෝරාගත්තොත් එහි කොටස් ඔබේ කාලසටහනට එකතු වේ. පස්සේ ඕනෑම වේලාවක, නමක් හෝ දිනයක් වෙනස් කරගන්න පුළුවන්.
+                  Routine එකක් තෝරාගත්තොත් එහි කොටස් ඔබේ Schedule එකට එකතු වේ. පස්සේ ඕනෑම වේලාවක, නමක් හෝ දිනයක් වෙනස් කරගන්න පුළුවන්.
                 </p>
 
                 <div className="mt-4 space-y-2.5">
@@ -399,7 +399,7 @@ export function Onboarding() {
                     <div className="min-w-0 flex-1">
                       <div className="text-[0.92rem] font-extrabold text-ink">පස්සේ මමම හදාගන්නම්</div>
                       <p className="mt-0.5 text-[0.79rem] leading-relaxed text-muted">
-                        හිස් චක්‍රයකින් පටන් ගෙන, අවශ්‍ය වෙද්දී කොටස් එකතු කරන්න.
+                        හිස් Routine එකකින් පටන් ගෙන, අවශ්‍ය වෙද්දී කොටස් එකතු කරන්න.
                       </p>
                     </div>
                     <span
@@ -416,7 +416,7 @@ export function Onboarding() {
               <div className="flex items-start gap-3 rounded-2xl border border-line bg-accent-soft px-4 py-3.5">
                 <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-[var(--accent-strong)]" />
                 <p className="text-[0.81rem] leading-relaxed text-ink">
-                  <strong className="font-extrabold">හැම දෙයක්ම පස්සේ වෙනස් කරගන්න පුළුවන්.</strong> නම, ඉලක්කය, චක්‍රයේ වේලාවන් සහ මතක් කිරීම් සැකසුම් පිටුවෙන් කැමති විටෙක වෙනස් කරන්න.
+                  <strong className="font-extrabold">හැම දෙයක්ම පස්සේ වෙනස් කරගන්න පුළුවන්.</strong> නම, Target එක, Routine එකේ වේලාවන් සහ මතක් කිරීම් සැකසුම් පිටුවෙන් කැමති විටෙක වෙනස් කරන්න.
                 </p>
               </div>
             </section>

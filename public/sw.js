@@ -118,7 +118,9 @@ self.addEventListener("fetch", (event) => {
     if (
       url.pathname.startsWith("/icons/") ||
       url.pathname === "/manifest.webmanifest" ||
-      request.destination === "image"
+      url.pathname.startsWith("/mission") ||
+      request.destination === "image" ||
+      request.destination === "video"
     ) {
       event.respondWith(handleAsset(request));
       return;
