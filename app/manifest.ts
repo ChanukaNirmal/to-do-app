@@ -4,10 +4,10 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "DailyWin — දවසේ රිද්මය",
+    name: "DailyWin — Daily Flow",
     short_name: "DailyWin",
     description:
-      "සිංහල භාෂාවෙන් ඔබේ දවස සැලසුම් කරන්න. වැඩ, දෛනික චක්‍ර, ඉලක්ක, ප්‍රගතිය සහ මතක් කිරීම් එකම ලස්සන තැනක.",
+      "සිංහල භාෂාවෙන් ඔබේ දවස සැලසුම් කරන්න. වැඩ, Daily Routines, Goals, ප්‍රගතිය සහ මතක් කිරීම් එකම ලස්සන තැනක.",
     id: "/",
     start_url: "/?source=pwa",
     scope: "/",
@@ -48,9 +48,9 @@ export default function manifest(): MetadataRoute.Manifest {
         icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
       },
       {
-        name: "දෛනික චක්‍රය",
-        short_name: "චක්‍රය",
-        description: "ඔබේ දවසේ රිද්මය බලන්න",
+        name: "Daily Routine",
+        short_name: "Routine",
+        description: "ඔබේ Daily Flow බලන්න",
         url: "/?view=schedule",
         icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
       },

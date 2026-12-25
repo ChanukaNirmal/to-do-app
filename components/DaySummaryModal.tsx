@@ -76,7 +76,7 @@ export function DaySummaryModal({
       "",
     ];
     if (activity.completedBlocks.length > 0 || activity.skippedBlocks.length > 0) {
-      lines.push(`🔁 චක්‍රය: නිම ${activity.routineDoneCount}/${activity.routineTotal}`);
+      lines.push(`🔁 Routine: නිම ${activity.routineDoneCount}/${activity.routineTotal}`);
       for (const b of activity.completedBlocks) {
         lines.push(`   • ${b.title} (${b.startTime} – ${b.endTime})`);
       }
@@ -137,7 +137,7 @@ export function DaySummaryModal({
                 <div className="font-sans text-[1.25rem] font-extrabold tracking-tight">
                   {activity.progressPercent}%
                 </div>
-                <div className="mt-0.5 text-[0.56rem] font-bold text-white/70">ඉලක්කයෙන්</div>
+                <div className="mt-0.5 text-[0.56rem] font-bold text-white/70">Target එකෙන්</div>
               </div>
             </ProgressRing>
             <div className="min-w-0 flex-1">
@@ -145,7 +145,7 @@ export function DaySummaryModal({
                 {hitTarget ? (
                   <>
                     <Sparkles size={12} className="text-[#FFC98A]" />
-                    ඉලක්කය සම්පූර්ණයි
+                    Target එක සම්පූර්ණයි
                   </>
                 ) : (
                   <>
@@ -165,7 +165,7 @@ export function DaySummaryModal({
             {[
               { label: "වැඩ", value: `${done}/${target}`, icon: CheckCircle2 },
               {
-                label: "චක්‍රය",
+                label: "Routine",
                 value: `${activity.routineDoneCount}/${activity.routineTotal}`,
                 icon: Repeat2,
               },
@@ -228,7 +228,7 @@ export function DaySummaryModal({
               <div className="mb-2.5 flex items-center justify-between gap-2 px-0.5">
                 <h4 className="flex items-center gap-1.5 text-[0.84rem] font-extrabold text-ink">
                   <Repeat2 size={16} className="text-brand" />
-                  නිම කළ චක්‍ර කොටස්
+                  නිම කළ Routine කොටස්
                 </h4>
                 <span className="pill bg-brand-soft text-brand">
                   {activity.routineDoneCount}/{activity.routineTotal}
@@ -257,8 +257,8 @@ export function DaySummaryModal({
               ) : (
                 <p className="rounded-xl border border-dashed border-line px-3 py-3 text-center text-[0.77rem] leading-relaxed text-muted">
                   {activity.routineTotal === 0
-                    ? "අදට චක්‍ර කොටස් සැලසුම් කරලා නෑ."
-                    : "අද චක්‍ර කොටස් තවම නිම කරලා නෑ."}
+                    ? "අදට Routine කොටස් සැලසුම් කරලා නෑ."
+                    : "අද Routine කොටස් තවම නිම කරලා නෑ."}
                 </p>
               )}
               {activity.skippedBlocks.length > 0 ? (

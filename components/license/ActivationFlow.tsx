@@ -49,7 +49,7 @@ export function whatsAppUrl(waNumber: string, requestKey: string): string {
 
 function entitlementLabel(ent: EntitlementInfo | null): string {
   if (!ent) return "";
-  if (ent.lifetime) return "සදාකාලික ප්‍රවේශය";
+  if (ent.lifetime) return "Lifetime ප්‍රවේශය";
   const plan = ent.planDays ? `දින ${ent.planDays}ක plan` : "සක්‍රීය plan";
   return ent.validUntil ? `${plan} · ${formatDateTime(ent.validUntil)} දක්වා` : plan;
 }
@@ -88,7 +88,7 @@ function ActivationContent({
   let statusIcon: React.ReactNode = <BadgeCheck size={15} />;
   let statusText: string;
   if (paidActive && lifetime) {
-    statusText = "සදාකාලික ප්‍රවේශය · කිසිදා අවසන් නොවේ";
+    statusText = "Lifetime ප්‍රවේශය · කිසිදා අවසන් නොවේ";
   } else if (paidActive) {
     statusText = `සක්‍රීයයි · ${entitlementLabel(license.entitlement)}`;
   } else if (trialActive) {
@@ -140,7 +140,7 @@ function ActivationContent({
     void celebrate("success");
     const ent = res.entitlement;
     const msg = ent.lifetime
-      ? "සදාකාලික ප්‍රවේශය සක්‍රීයයි! DailyWin දැන් සදහටම ඔබේ. 🎉"
+      ? "Lifetime ප්‍රවේශය සක්‍රීයයි! DailyWin දැන් සදහටම ඔබේ. 🎉"
       : `DailyWin සක්‍රීයයි! වලංගු වන්නේ ${ent.validUntil ? formatDateTime(ent.validUntil) : "plan කාලය"} දක්වා 🎉`;
     toast(msg, { kind: "celebrate", duration: 6500 });
     if (variant === "locked") {
@@ -308,10 +308,10 @@ function ActivationContent({
                 <ShieldCheck size={26} />
               </div>
               <h4 className="font-display text-[1.05rem] font-extrabold text-ink">
-                DailyWin සදාකාලිකවම ඔබේ! 🎉
+                DailyWin Lifetime ඔබේ! 🎉
               </h4>
               <p className="mt-1.5 max-w-[18rem] text-[0.82rem] leading-relaxed text-muted">
-                ඔබේ ගිණුමට සදාකාලික ප්‍රවේශය සක්‍රීයයි. තවදුරටත් approval key අවශ්‍ය නැහැ — දිගටම ඔබේ රිද්මය ගොඩනගන්න.
+                ඔබේ ගිණුමට Lifetime ප්‍රවේශය සක්‍රීයයි. තවදුරටත් approval key අවශ්‍ය නැහැ — දිගටම ඔබේ Flow එක ගොඩනගන්න.
               </p>
             </div>
           ) : (
@@ -439,7 +439,7 @@ export function PaywallScreen({ license }: { license: UseLicenseResult }) {
       />
       <div className="relative mx-auto flex min-h-dvh w-full max-w-6xl flex-col px-4 pb-10 pt-5 sm:px-6 sm:pt-7">
         <header className="flex items-center justify-between gap-3">
-          <Brand size={38} subtitle="දවසේ රිද්මය" />
+          <Brand size={38} subtitle="Daily Flow" />
           <div className="flex items-center gap-2">
             {license.offline ? (
               <span className="pill hidden border border-line bg-surface/80 text-muted sm:inline-flex">
@@ -466,11 +466,11 @@ export function PaywallScreen({ license }: { license: UseLicenseResult }) {
             </div>
             <div className="eyebrow mb-2">නොමිලේ දින 3 අවසන්</div>
             <h1 className="font-display text-[1.7rem] font-extrabold leading-[1.35] tracking-[-0.01em] text-ink sm:text-[2.2rem]">
-              ඔබේ රිද්මය නවත්වන්න එපා.
+              ඔබේ Daily Flow එක නවත්වන්න එපා.
               <br className="hidden sm:block" /> දිගටම යමු.
             </h1>
             <p className="mx-auto mt-3 max-w-[35rem] text-[0.9rem] leading-relaxed text-muted">
-              ඔබේ වැඩ, ඉලක්ක සහ චක්‍ර ආරක්ෂිතව මේ උපාංගයේම තියෙනවා — කිසිවක් මකා නැහැ. Rs 50 reload එකක් සමඟ approval key එකක් ලබාගෙන, තත්පර කිහිපයකින් DailyWin නැවත සක්‍රීය කරගන්න.
+              ඔබේ වැඩ, Goals සහ Routines ආරක්ෂිතව මේ උපාංගයේම තියෙනවා — කිසිවක් මකා නැහැ. Rs 50 reload එකක් සමඟ approval key එකක් ලබාගෙන, තත්පර කිහිපයකින් DailyWin නැවත සක්‍රීය කරගන්න.
             </p>
             <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-3.5 py-1.5 text-[0.76rem] font-semibold text-muted backdrop-blur">
               <ShieldCheck size={14} className="text-brand" />
@@ -484,7 +484,7 @@ export function PaywallScreen({ license }: { license: UseLicenseResult }) {
         </main>
 
         <footer className="mt-4 text-center text-[0.74rem] font-semibold text-muted">
-          DailyWin · දවසේ රිද්මය · සහාය හෝ reload: WhatsApp{" "}
+          DailyWin · Daily Flow · සහාය හෝ reload: WhatsApp{" "}
           <span className="font-sans">078 738 6366</span> / <span className="font-sans">071 895 0143</span>
         </footer>
       </div>
@@ -511,7 +511,7 @@ export function ActivationModal({
       eyebrow="Approval key"
       title={
         license.lifetime
-          ? "සදාකාලික ප්‍රවේශය සක්‍රීයයි 🎉"
+          ? "Lifetime ප්‍රවේශය සක්‍රීයයි 🎉"
           : license.paidActive
             ? "ඔබේ DailyWin plan එක"
             : "DailyWin සක්‍රීය කරන්න"

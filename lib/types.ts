@@ -4,6 +4,8 @@ export type DeadlineType = "today" | "week" | "custom";
 
 export type ThemePref = "light" | "dark" | "system";
 
+export type CelebrationStyle = "video" | "confetti" | "glow" | "off";
+
 export type ViewId = "today" | "schedule" | "goals" | "insights" | "settings";
 
 export type BlockStatus = "done" | "skipped";
@@ -92,6 +94,8 @@ export interface Settings {
   /** Evening reminder to add tomorrow's tasks when carryOver is off */
   tomorrowReminderEnabled: boolean;
   tomorrowReminderTime: string;
+  /** What to show when Today Missions, a Goal, or the Daily Routine reaches 100% */
+  celebration: CelebrationStyle;
   theme: ThemePref;
   onboarded: boolean;
 }

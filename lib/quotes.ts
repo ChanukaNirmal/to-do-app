@@ -4,7 +4,7 @@ export const QUOTES: string[] = [
   "එක දවසක් අසාර්ථක වුණත්, ඔයාගේ ගමන අවසන් නෑ.",
   "වේගයට වඩා අඛණ්ඩතාවය ඔයාව ඉදිරියට ගෙනියයි.",
   "අද ඔයා කරන දේ, හෙට ඔයාගේ අනාගතය හදනවා.",
-  "විශාල ඉලක්ක පොඩි පියවරවලින් ජයගන්න පුළුවන්.",
+  "විශාල Goals පොඩි පියවරවලින් ජයගන්න පුළුවන්.",
   "හොඳම දවස බලා නොසිටින්න — අද දවස හොඳ කරන්න.",
   "ඔයා ඊයේට වඩා අද ටිකක් ඉදිරියෙන්.",
   "විවේකයත් ගමනේ කොටසක්. හෙට අලුත් ශක්තියකින් පටන් ගන්න.",
@@ -14,7 +14,7 @@ export const QUOTES: string[] = [
   "අවධානය එක තැනක තියාගන්න — ඉතිරිය ඔයාට පුළුවන්.",
   "අභියෝග පරාජයන් නෙවෙයි, ඒවා ඔයාව ශක්තිමත් කරන පාඩම්.",
   "හෙටේ ඔයාට ස්තූති කරයි, අද උත්සාහ කළාට.",
-  "ඉලක්කය මතක් කරගන්න, නමුත් අදේ පියවරට අවධානය දෙන්න.",
+  "Goal එක මතක් කරගන්න, නමුත් අදේ පියවරට අවධානය දෙන්න.",
   "නැවත ආරම්භ කරන්න කවදාවත් පරක්කු වැඩියි කියලා නෑ.",
   "ඔයාගේ කාලය ඔයාගේ වටිනාම ආයෝජනයයි.",
   "සෑම දවසක්ම අලුත් අවස්ථාවක්.",
@@ -43,7 +43,7 @@ export function pickEncouragement(seed: number): string {
 export function summaryTitle(done: number, target: number, pending: number): string {
   if (done >= target && target > 0) {
     return done >= target + 2
-      ? "අද ඔයා ඉලක්කය පැනලා ගියා! 🚀"
+      ? "අද ඔයා Target එක පැනලා ගියා! 🚀"
       : "අද දවස ජයග්‍රහණයක්! 🎉";
   }
   if (done > 0) {
@@ -57,12 +57,12 @@ export function summaryTitle(done: number, target: number, pending: number): str
 
 export function summaryMessage(done: number, target: number, streak: number, pending: number): string {
   if (done >= target && target > 0) {
-    const streakPart = streak > 1 ? ` ඔයා දැන් දින ${streak}ක් අඛණ්ඩව ඉලක්කය සම්පූර්ණ කරනවා.` : "";
-    return `අද ඔයා නියම කරපු ඉලක්කය සම්පූර්ණ කළා.${streakPart} මේ රිද්මය හෙටත් රැකගන්න — ඔයාට පුළුවන්!`;
+    const streakPart = streak > 1 ? ` ඔයා දැන් දින ${streak}ක් අඛණ්ඩව Target එක සම්පූර්ණ කරනවා.` : "";
+    return `අද ඔයා නියම කරපු Target එක සම්පූර්ණ කළා.${streakPart} මේ Flow එක හෙටත් රැකගන්න — ඔයාට පුළුවන්!`;
   }
   if (done > 0) {
     const left = Math.max(0, target - done);
-    return `අද ඔයා ${done}ක් නිම කළා. ඉලක්කයට තව ${left}ක් ඉතිරියි. පොඩි දෙයක් වුණත් හෙට දිගටම කරගෙන යමු.`;
+    return `අද ඔයා ${done}ක් නිම කළා. Target එකට තව ${left}ක් ඉතිරියි. පොඩි දෙයක් වුණත් හෙට දිගටම කරගෙන යමු.`;
   }
   if (pending === 0) {
     return "හැම දවසක්ම ඵලදායී වෙන්න ඕන නෑ. හෙට අලුත් පියවරකින් පටන් ගන්න.";

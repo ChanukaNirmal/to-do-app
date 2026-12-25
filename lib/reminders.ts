@@ -67,7 +67,7 @@ function blockReminderItem(
     key: blockReminderKey(block, dateKey),
     kind: "block",
     title: block.title,
-    context: `චක්‍ර කොටස · ${label} ${block.startTime} – ${block.endTime}`,
+    context: `Routine කොටස · ${label} ${block.startTime} – ${block.endTime}`,
     remindAt,
     blockId: block.id,
     dateKey,

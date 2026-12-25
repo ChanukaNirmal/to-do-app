@@ -95,7 +95,7 @@ export function ScheduleView({ nowMs }: ScheduleViewProps) {
         const l = getLog(data.blockLogs, b.id, selectedDate);
         return l !== "done" && l !== "skipped";
       }).length;
-      toast("චක්‍ර කොටස නිමයි! ඔයාගේ දින රිද්මය ලස්සනට යනවා. ✨", { kind: "success" });
+      toast("Routine කොටස නිමයි! ඔයාගේ දින Flow එක ලස්සනට යනවා. ✨", { kind: "success" });
       if (remainingAfter === 0 && selectedBlocks.length >= 2) void celebrate("small");
     } else if (status === "skipped") {
       toast("මේ කොටස අදට මඟ හැරියා. ඕන නම් නැවත සක්‍රීය කරන්න පුළුවන්.", { kind: "info" });
@@ -107,7 +107,7 @@ export function ScheduleView({ nowMs }: ScheduleViewProps) {
   function handleApplyTemplate(template: ScheduleTemplate) {
     const n = applyTemplate(template);
     setTemplateOpen(false);
-    toast(`${template.name} චක්‍රයෙන් කොටස් ${n}ක් එකතු කළා ✨`, { kind: "success" });
+    toast(`${template.name} Routine එකෙන් කොටස් ${n}ක් එකතු කළා ✨`, { kind: "success" });
   }
 
   const selectedWeekday = fromDateKey(selectedDate).getDay();
@@ -121,10 +121,10 @@ export function ScheduleView({ nowMs }: ScheduleViewProps) {
         <div>
           <div className="eyebrow mb-1.5 flex items-center gap-1.5">
             <Repeat2 size={13} />
-            දෛනික චක්‍රය · සතියපුරා නැවත නැවතත්
+            Daily Routine · සතියපුරා නැවත නැවතත්
           </div>
           <h1 className="font-display text-[1.65rem] font-extrabold leading-tight tracking-[-0.015em] text-ink sm:text-[2rem]">
-            කාලසටහන
+            Schedule
           </h1>
           <p className="mt-1.5 max-w-[38rem] text-[0.88rem] leading-relaxed text-muted">
             ඔයාගේ දවසේ කොටස් එක පාරක් සැලසුම් කරන්න. ඒවා සෑම සතියකම එකම වේලාවට නැවත නැවත ඔයා වෙනුවෙන් දුවනවා — කැමති විටෙක වේලාවන් වෙනස් කරන්න පුළුවන්.
@@ -133,7 +133,7 @@ export function ScheduleView({ nowMs }: ScheduleViewProps) {
         <div className="flex shrink-0 items-center gap-2 self-start sm:self-auto">
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => setTemplateOpen(true)}>
             <Sparkles size={15} className="text-accent" />
-            ආදර්ශ චක්‍ර
+            Templates
           </button>
           <button type="button" className="btn btn-primary btn-sm" onClick={openAdd}>
             <Plus size={16} />
@@ -145,7 +145,7 @@ export function ScheduleView({ nowMs }: ScheduleViewProps) {
       {/* Week strip */}
       <section className="card p-3 sm:p-4">
         <div className="mb-2.5 flex items-center justify-between gap-2 px-1">
-          <span className="text-[0.78rem] font-bold text-ink">මේ සතියේ චක්‍රය</span>
+          <span className="text-[0.78rem] font-bold text-ink">මේ සතියේ Routine</span>
           <span className="text-[0.74rem] font-semibold text-muted">{weekRangeLabel}</span>
         </div>
         <div className="grid grid-cols-7 gap-1.5 sm:gap-2">
@@ -211,7 +211,7 @@ export function ScheduleView({ nowMs }: ScheduleViewProps) {
           <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
             <div>
               <div className="eyebrow mb-1">
-                {isToday ? "අදේ රිද්මය" : `${diffCalendarDays(today, selectedDate) > 0 ? "ඉදිරි" : "පසුගිය"} දිනයක රිද්මය`}
+                {isToday ? "අදේ Schedule එක" : `${diffCalendarDays(today, selectedDate) > 0 ? "ඉදිරි" : "පසුගිය"} දිනයක Schedule එක`}
               </div>
               <h2 className="font-display text-[1.15rem] font-extrabold text-ink">
                 {formatDayHeading(selectedDate, true)}
@@ -413,7 +413,7 @@ export function ScheduleView({ nowMs }: ScheduleViewProps) {
               <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-surface text-muted ring-1 ring-line">
                 <CalendarOff size={24} />
               </div>
-              <h3 className="font-display text-[1rem] font-extrabold text-ink">මේ දිනයට චක්‍ර කොටස් නෑ</h3>
+              <h3 className="font-display text-[1rem] font-extrabold text-ink">මේ දිනයට Routine කොටස් නෑ</h3>
               <p className="mt-1.5 max-w-[24rem] text-[0.83rem] leading-relaxed text-muted">
                 {WEEKDAY_LONG[selectedWeekday]}ට තවම කොටස් සැලසුම් කරලා නෑ. මේ දිනයට කොටසක් එකතු කරන්න, නැත්නම් වෙනත් දිනයක් තෝරන්න.
               </p>
@@ -430,9 +430,9 @@ export function ScheduleView({ nowMs }: ScheduleViewProps) {
           <section className="card p-5">
             <div className="mb-3 flex items-center justify-between">
               <div>
-                <div className="eyebrow mb-0.5">චක්‍ර ප්‍රගතිය</div>
+                <div className="eyebrow mb-0.5">Routine ප්‍රගතිය</div>
                 <h3 className="font-display text-[1rem] font-extrabold text-ink">
-                  {isToday ? "අදේ චක්‍රය" : "තෝරාගත් දිනය"}
+                  {isToday ? "අදේ Routine" : "තෝරාගත් දිනය"}
                 </h3>
               </div>
               <ProgressRing value={progress} size={72} stroke={7}>
@@ -457,12 +457,12 @@ export function ScheduleView({ nowMs }: ScheduleViewProps) {
             </div>
             <p className="mt-3 rounded-xl bg-surface-2 px-3 py-2.5 text-[0.77rem] leading-relaxed text-muted">
               {selectedBlocks.length === 0
-                ? "කොටස් එකතු කළාම මෙතන ඔයාගේ දවසේ රිද්මය පෙන්වයි."
+                ? "කොටස් එකතු කළාම මෙතන ඔයාගේ Daily Flow පෙන්වයි."
                 : logs.done === selectedBlocks.length
                   ? "හැම කොටසක්ම නිමයි! දවස ඔයාගේ අතේ — ලස්සනට ගෙනිච්චා. 🌟"
                   : progress >= 50
-                    ? "අඩකට වඩා නිමයි. දැන් තියෙන රිද්මයෙන් ඉතුරු ටිකත් කරමු!"
-                    : "තාම පටන් ගන්න පුළුවන්. එක කොටසකින් රිද්මය හැදෙනවා."}
+                    ? "අඩකට වඩා නිමයි. දැන් තියෙන Flow එකෙන් ඉතුරු ටිකත් කරමු!"
+                    : "තාම පටන් ගන්න පුළුවන්. එක කොටසකින් Flow එක හැදෙනවා."}
             </p>
             {nextToday ? (
               <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-line px-3 py-2.5">
@@ -485,7 +485,7 @@ export function ScheduleView({ nowMs }: ScheduleViewProps) {
 
           <section className="card p-5">
             <div className="mb-3 flex items-center justify-between">
-              <h3 className="font-display text-[1rem] font-extrabold text-ink">සතියේ චක්‍රය</h3>
+              <h3 className="font-display text-[1rem] font-extrabold text-ink">සතියේ Routine</h3>
               <span className="pill bg-brand-soft text-brand">
                 <Repeat2 size={12} />
                 Loop
@@ -552,11 +552,11 @@ export function ScheduleView({ nowMs }: ScheduleViewProps) {
         open={templateOpen}
         onClose={() => setTemplateOpen(false)}
         eyebrow="ඉක්මන් ආරම්භයක්"
-        title="ආදර්ශ චක්‍රයක් තෝරන්න"
+        title="Template එකක් තෝරන්න"
         size="md"
       >
         <p className="mb-4 text-[0.85rem] leading-relaxed text-muted">
-          ආදර්ශ චක්‍රයක් එකතු කළාම එහි කොටස් චක්‍රයට එකතු වේ. පසුව ඕනෑම කොටසක වේලාව, දින හෝ නම වෙනස් කරගන්න පුළුවන්.
+          Template එකක් එකතු කළාම එහි කොටස් Routine එකට එකතු වේ. පසුව ඕනෑම කොටසක වේලාව, දින හෝ නම වෙනස් කරගන්න පුළුවන්.
         </p>
         <div className="space-y-3">
           {SCHEDULE_TEMPLATES.map((t) => (
@@ -578,7 +578,7 @@ export function ScheduleView({ nowMs }: ScheduleViewProps) {
                   </div>
                   <button type="button" className="btn btn-primary btn-sm mt-3.5" onClick={() => handleApplyTemplate(t)}>
                     <Plus size={15} />
-                    මේ චක්‍රය එකතු කරන්න
+                    මේ Template එක එකතු කරන්න
                   </button>
                 </div>
               </div>

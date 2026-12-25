@@ -34,6 +34,7 @@ import {
   PaywallScreen,
 } from "@/components/license/ActivationFlow";
 import { DaySummaryModal } from "@/components/DaySummaryModal";
+import { MissionPassed } from "@/components/MissionPassed";
 import { TaskModal } from "@/components/tasks/TaskModal";
 import { TomorrowPlanModal } from "@/components/tasks/TomorrowPlanModal";
 import { TodayView } from "@/components/views/TodayView";
@@ -52,7 +53,7 @@ import {
   saveFiredReminders,
 } from "@/lib/reminders";
 import { showBrowserNotification } from "@/lib/notify";
-import { getDayActivity, getInsights } from "@/lib/stats";
+import { getDayActivity, getGoalProgress, getInsights } from "@/lib/stats";
 import { pickDailyQuote } from "@/lib/quotes";
 import {
   DAY_MS,
@@ -61,28 +62,42 @@ import {
   formatDayHeading,
   todayKey,
 } from "@/lib/dates";
-import type { Task, TaskInput, ThemePref, ViewId } from "@/lib/types";
+import type { CelebrationStyle, Task, TaskInput, ThemePref, ViewId } from "@/lib/types";
 
 const SUMMARY_SEEN_KEY = "dailywin-summary-seen";
+const CELEBRATED_KEY = "dailywin-celebrations-v1";
 const VIEW_IDS: ViewId[] = ["today", "schedule", "goals", "insights", "settings"];
+
+function loadCelebrated(): Record<string, number> | null {
+  try {
+    const raw = window.localStorage.getItem(CELEBRATED_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? (parsed as Record<string, number>)
+      : {};
+  } catch {
+    return {};
+  }
+}
 
 const NAV_ITEMS: { id: ViewId; label: string; short: string; icon: React.ElementType }[] = [
   { id: "today", label: "අදේ වැඩ", short: "අද", icon: ListTodo },
-  { id: "schedule", label: "දෛනික චක්‍රය", short: "චක්‍රය", icon: Repeat2 },
-  { id: "goals", label: "ඉලක්ක", short: "ඉලක්ක", icon: Target },
+  { id: "schedule", label: "Daily Routine", short: "Routine", icon: Repeat2 },
+  { id: "goals", label: "Goals", short: "Goals", icon: Target },
   { id: "insights", label: "ප්‍රගතිය", short: "ප්‍රගතිය", icon: TrendingUp },
   { id: "settings", label: "සැකසුම්", short: "සැකසුම්", icon: Settings2 },
 ];
 
 const VIEW_TITLES: Record<ViewId, string> = {
   today: "අදේ වැඩ",
-  schedule: "දෛනික චක්‍රය",
-  goals: "ඉලක්ක",
+  schedule: "Daily Routine",
+  goals: "Goals",
   insights: "ප්‍රගතිය",
   settings: "සැකසුම්",
 };
 
-const THEME_ORDER: ThemePref[] = ["system", "light", "dark"];
+const THEME_ORDER: ThemePref[] = ["light", "dark", "system"];
 const THEME_LABEL: Record<ThemePref, string> = {
   light: "දීප්ත",
   dark: "අඳුරු",
@@ -101,7 +116,7 @@ function licenseToneAndLabel(license: UseLicenseResult): {
   full: string;
 } {
   if (license.lifetime) {
-    return { tone: "lifetime", short: "සදාකාලික", full: "සදාකාලික ප්‍රවේශය සක්‍රීයයි" };
+    return { tone: "lifetime", short: "Lifetime", full: "Lifetime ප්‍රවේශය සක්‍රීයයි" };
   }
   if (license.paidActive) {
     return { tone: "paid", short: "සක්‍රීය", full: "DailyWin සක්‍රීයයි" };
@@ -146,7 +161,7 @@ function SplashScreen({ label = "DailyWin සූදානම් වෙනවා�
       <h1 className="relative mt-5 font-display text-[1.7rem] font-extrabold tracking-[-0.02em] text-ink">
         DailyWin
       </h1>
-      <p className="relative mt-0.5 text-[0.8rem] font-bold tracking-wide text-muted">දවසේ රිද්මය</p>
+      <p className="relative mt-0.5 text-[0.8rem] font-bold tracking-wide text-muted">Daily Flow</p>
       <div className="relative mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-4 py-2 text-[0.78rem] font-semibold text-muted backdrop-blur">
         <Loader2 size={15} className="animate-spin text-brand" />
         {label}
@@ -235,7 +250,7 @@ function LicenseErrorScreen({
 
         <div className="mt-6 flex items-center justify-center gap-2 text-[0.72rem] font-semibold text-muted">
           <LogoMark size={18} />
-          DailyWin · දවසේ රිද්මය
+          DailyWin · Daily Flow
         </div>
       </div>
     </div>
@@ -280,7 +295,7 @@ function Sidebar({
   return (
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-[280px] flex-col overflow-y-auto border-r border-line bg-surface/80 px-5 py-6 backdrop-blur-xl lg:flex">
       <div className="px-2">
-        <Brand size={40} subtitle="දවසේ රිද්මය" />
+        <Brand size={40} subtitle="Daily Flow" />
       </div>
 
       <nav className="mt-8 space-y-1.5" aria-label="ප්‍රධාන මෙනුව">
@@ -342,7 +357,7 @@ function Sidebar({
           “{quote}”
         </p>
         <div className="relative mt-3 border-t border-line pt-3 text-[0.72rem] font-semibold text-muted">
-          {displayName} · ඔබේ රිද්මය ඔබේ අතේ
+          {displayName} · ඔබේ Flow එක ඔබේ අතේ
         </div>
       </div>
 
@@ -373,7 +388,7 @@ function Sidebar({
               {tone === "lifetime" ? (
                 <>
                   <div className="text-[0.82rem] font-extrabold leading-tight text-ink">
-                    සදාකාලික ප්‍රවේශය
+                    Lifetime ප්‍රවේශය
                   </div>
                   <p className="mt-0.5 text-[0.71rem] leading-relaxed text-muted">
                     DailyWin සදහටම ඔබේ — renewal අවශ්‍ය නැහැ.
@@ -482,7 +497,7 @@ function TopBar({
             <span className="truncate text-[0.82rem] font-bold text-ink">{dateLabel}</span>
             <span className="hidden h-4 w-px bg-line xl:block" />
             <span className="hidden truncate text-[0.78rem] font-semibold text-muted xl:block">
-              ඔබේ දවස, ඔබේ රිද්මය
+              ඔබේ දවස, ඔබේ Flow එක
             </span>
           </div>
         </div>
@@ -601,6 +616,12 @@ function DailyWinRoot() {
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [activationOpen, setActivationOpen] = useState(false);
   const [tomorrowPlanOpen, setTomorrowPlanOpen] = useState(false);
+  const [celebration, setCelebration] = useState<{ style: CelebrationStyle } | null>(null);
+
+  const celebratedRef = useRef<Record<string, number> | null>(null);
+  const celebratedSeedRef = useRef(false);
+  const celebrationOpenRef = useRef(false);
+  celebrationOpenRef.current = celebration !== null;
 
   const openTomorrowPlan = useCallback(() => setTomorrowPlanOpen(true), []);
 
@@ -639,7 +660,7 @@ function DailyWinRoot() {
 
   useEffect(() => {
     const desired =
-      view === "today" ? "DailyWin — දවසේ රිද්මය" : `${VIEW_TITLES[view]} · DailyWin`;
+      view === "today" ? "DailyWin — Daily Flow" : `${VIEW_TITLES[view]} · DailyWin`;
     document.title = desired;
     // On a direct deep-link load (e.g. `/?view=schedule`), React finishes
     // hydrating the server-rendered <title> a moment after mount and would
@@ -785,7 +806,7 @@ function DailyWinRoot() {
             item.kind === "plan"
               ? "හෙට වැඩ එකතු කරන්න"
               : item.kind === "block"
-                ? "චක්‍රය බලන්න"
+                ? "Routine බලන්න"
                 : "වැඩ බලන්න",
           onAction: () => {
             if (item.kind === "plan") openTomorrowPlan();
@@ -855,6 +876,64 @@ function DailyWinRoot() {
   const streak = useMemo(() => getInsights(data, now).currentStreak, [data, now]);
   const quote = useMemo(() => pickDailyQuote(dayOfYear(now) + now.getFullYear()), [now]);
   const displayName = data.settings.name.trim() || "මිතුරා";
+
+  /* ---------- Mission Passed celebration ---------- */
+  useEffect(() => {
+    if (!hydrated || !data.settings.onboarded) return;
+    if (!celebratedSeedRef.current) {
+      celebratedSeedRef.current = true;
+      celebratedRef.current = loadCelebrated();
+    }
+
+    const keys: string[] = [];
+    // Today Missions hit 100%
+    if (todayActivity.hitTarget) keys.push(`mission:${today}`);
+    // Daily Routine for today all done (only when there were scheduled blocks)
+    if (
+      todayActivity.routineTotal > 0 &&
+      todayActivity.routineDoneCount >= todayActivity.routineTotal
+    ) {
+      keys.push(`routine:${today}`);
+    }
+    // Any Goal reaches 100% of its steps
+    for (const goal of data.goals) {
+      const progress = getGoalProgress(goal, data, now);
+      if (progress.complete) keys.push(`goal:${goal.id}:${progress.total}`);
+    }
+
+    // First launch with existing data: treat already-100% milestones as seen
+    // so the celebration fires on the moment of achievement, not on reload.
+    if (celebratedRef.current === null) {
+      const baseline: Record<string, number> = {};
+      for (const key of keys) baseline[key] = Date.now();
+      celebratedRef.current = baseline;
+      try {
+        window.localStorage.setItem(CELEBRATED_KEY, JSON.stringify(baseline));
+      } catch {
+        // ignore
+      }
+      return;
+    }
+
+    const celebrated = celebratedRef.current;
+    const fresh = keys.filter((key) => celebrated[key] === undefined);
+    if (fresh.length === 0) return;
+    // Mark every newly satisfied milestone so simultaneous completions show once.
+    const stamp = Date.now();
+    for (const key of fresh) celebrated[key] = stamp;
+    try {
+      window.localStorage.setItem(CELEBRATED_KEY, JSON.stringify(celebrated));
+    } catch {
+      // ignore
+    }
+    const style = data.settings.celebration;
+    if (style !== "off" && !celebrationOpenRef.current) setCelebration({ style });
+  }, [hydrated, data, today, todayActivity, now]);
+
+  const previewCelebration = useCallback(() => {
+    const style = dataRef.current.settings.celebration;
+    if (style !== "off") setCelebration({ style });
+  }, []);
 
   /* ---------- Gatekeeping screens ---------- */
   if (license.phase === "loading" || !hydrated) {
@@ -935,6 +1014,7 @@ function DailyWinRoot() {
               license={license}
               onOpenActivation={() => setActivationOpen(true)}
               onOpenTomorrowPlan={openTomorrowPlan}
+              onPreviewCelebration={previewCelebration}
             />
           ) : null}
         </main>
@@ -966,6 +1046,10 @@ function DailyWinRoot() {
         onClose={() => setTomorrowPlanOpen(false)}
         nowMs={nowMs}
       />
+
+      {celebration ? (
+        <MissionPassed style={celebration.style} onDone={() => setCelebration(null)} />
+      ) : null}
     </div>
   );
 }

@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertCircle,
   BadgeCheck,
+  Ban,
   Bell,
   BellRing,
   CalendarClock,
@@ -22,7 +23,9 @@ import {
   Repeat2,
   Moon,
   Palette,
+  PartyPopper,
   Pencil,
+  Play,
   Plus,
   RefreshCw,
   RotateCcw,
@@ -33,6 +36,7 @@ import {
   Sun,
   Target,
   Trash2,
+  Trophy,
   Upload,
   UserRound,
   WifiOff,
@@ -54,7 +58,7 @@ import {
 } from "@/lib/notify";
 import { getUpcomingReminders } from "@/lib/reminders";
 import { DAY_MS, formatDateTime, formatShortDate, formatTime, toDateKey, todayKey } from "@/lib/dates";
-import type { ThemePref } from "@/lib/types";
+import type { CelebrationStyle, ThemePref } from "@/lib/types";
 import type { UseLicenseResult } from "@/lib/useLicense";
 
 const THEME_OPTIONS: { id: ThemePref; label: string; icon: React.ElementType }[] = [
@@ -65,14 +69,48 @@ const THEME_OPTIONS: { id: ThemePref; label: string; icon: React.ElementType }[]
 
 const TARGET_PRESETS = [2, 3, 5];
 
+const CELEBRATION_OPTIONS: {
+  id: CelebrationStyle;
+  label: string;
+  desc: string;
+  icon: React.ElementType;
+}[] = [
+  {
+    id: "video",
+    label: "Mission Passed Video",
+    desc: "වීඩියෝ එක වරක් play වී ඉවර වෙයි (Default)",
+    icon: Play,
+  },
+  {
+    id: "confetti",
+    label: "Confetti",
+    desc: "වර්ණවත් confetti පිපිරීමක් සහ badge එකක්",
+    icon: PartyPopper,
+  },
+  {
+    id: "glow",
+    label: "Golden Glow",
+    desc: "රන් පාට ආලෝකයක් සහ සැමරුම් badge එකක්",
+    icon: Trophy,
+  },
+  {
+    id: "off",
+    label: "Off",
+    desc: "කිසිදු සැමරුමක් පෙන්වන්න එපා",
+    icon: Ban,
+  },
+];
+
 export function SettingsView({
   license,
   onOpenActivation,
   onOpenTomorrowPlan,
+  onPreviewCelebration,
 }: {
   license: UseLicenseResult;
   onOpenActivation: () => void;
   onOpenTomorrowPlan: () => void;
+  onPreviewCelebration: () => void;
 }) {
   const { data, updateSettings, replaceData, resetData } = useStore();
   const { toast } = useToast();
@@ -234,7 +272,7 @@ export function SettingsView({
           සැකසුම්
         </h1>
         <p className="mt-1.5 max-w-[42rem] text-[0.88rem] leading-relaxed text-muted">
-          ඔබේ නම, දෛනික ඉලක්කය, තේමාව, මතක් කිරීම් සහ DailyWin ගිණුමේ තත්ත්වය මෙතනින් පාලනය කරන්න.
+          ඔබේ නම, Today Missions, තේමාව, මතක් කිරීම් සහ DailyWin ගිණුමේ තත්ත්වය මෙතනින් පාලනය කරන්න.
         </p>
       </div>
 
@@ -246,7 +284,7 @@ export function SettingsView({
             <SectionTitle
               icon={UserRound}
               title="ඔබේ පැතිකඩ"
-              desc="DailyWin ඔබව ඇමතිය යුතු නම සහ දිනපතා ඉලක්කය."
+              desc="DailyWin ඔබව ඇමතිය යුතු නම සහ Today Missions."
             />
 
             <div className="mt-4">
@@ -288,7 +326,7 @@ export function SettingsView({
                 <div>
                   <div className="flex items-center gap-1.5 text-[0.86rem] font-extrabold text-ink">
                     <Target size={16} className="text-brand" />
-                    දිනපතා ඉලක්කය
+                    Today Missions
                   </div>
                   <p className="mt-0.5 text-[0.76rem] leading-relaxed text-muted">
                     දවසකට නිම කළ යුතු වැඩ ගණන. මේක සම්පූර්ණ කරන දවස් අඛණ්ඩතාවයට ගැනේ.
@@ -300,7 +338,7 @@ export function SettingsView({
                     className="icon-btn h-9 w-9 border border-line bg-surface-2 text-ink disabled:opacity-40"
                     onClick={() => changeTarget(settings.dailyTarget - 1)}
                     disabled={settings.dailyTarget <= 1}
-                    aria-label="ඉලක්කය අඩු කරන්න"
+                    aria-label="Target අඩු කරන්න"
                   >
                     <Minus size={16} />
                   </button>
@@ -315,7 +353,7 @@ export function SettingsView({
                     className="icon-btn h-9 w-9 border border-line bg-surface-2 text-ink disabled:opacity-40"
                     onClick={() => changeTarget(settings.dailyTarget + 1)}
                     disabled={settings.dailyTarget >= 20}
-                    aria-label="ඉලක්කය වැඩි කරන්න"
+                    aria-label="Target වැඩි කරන්න"
                   >
                     <Plus size={16} />
                   </button>
@@ -445,7 +483,7 @@ export function SettingsView({
           <section className="card p-5">
             <SectionTitle
               icon={CalendarClock}
-              title="දවසේ රිද්මය සහ මතක් කිරීම්"
+              title="Daily Flow සහ මතක් කිරීම්"
               desc="දවසේ සාරාංශය එන වේලාව සහ වේලාවක් නැති වැඩවලට මතක් කිරීම් වේලාව."
             />
 
@@ -470,7 +508,7 @@ export function SettingsView({
               <div>
                 <label htmlFor="settings-reminder-time" className="field-label flex items-center gap-1.5">
                   <BellRing size={14} className="text-muted" />
-                  පෙරනිමි මතක් කිරීමේ වේලාව
+                  Default මතක් කිරීමේ වේලාව
                 </label>
                 <input
                   id="settings-reminder-time"
@@ -548,10 +586,67 @@ export function SettingsView({
                 </ul>
               ) : (
                 <p className="rounded-2xl border border-dashed border-line px-3.5 py-4 text-center text-[0.79rem] leading-relaxed text-muted">
-                  ඉදිරි මතක් කිරීම් නැහැ. මතක් කිරීමක් සක්‍රීය කර ඇති වැඩක් හෝ චක්‍ර කොටසක් එකතු කළොත් මෙතන පෙන්වයි.
+                  ඉදිරි මතක් කිරීම් නැහැ. මතක් කිරීමක් සක්‍රීය කර ඇති වැඩක් හෝ Routine කොටසක් එකතු කළොත් මෙතන පෙන්වයි.
                 </p>
               )}
             </div>
+          </section>
+
+          {/* Mission Passed celebration */}
+          <section className="card p-5">
+            <SectionTitle
+              icon={Trophy}
+              title="Mission Passed"
+              desc="Today Missions, Goals හෝ Daily Routine 100% සම්පූර්ණ වුණාම පෙන්වන සැමරුම තෝරන්න."
+            />
+
+            <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {CELEBRATION_OPTIONS.map((opt) => {
+                const Icon = opt.icon;
+                const active = settings.celebration === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => updateSettings({ celebration: opt.id })}
+                    aria-pressed={active}
+                    className={`flex items-start gap-3 rounded-2xl border p-3.5 text-left transition ${
+                      active
+                        ? "border-brand bg-brand-soft shadow-[inset_0_0_0_1px_var(--brand)]"
+                        : "border-line bg-surface-2 hover:border-line-strong hover:bg-surface"
+                    }`}
+                  >
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
+                        active ? "bg-brand text-[var(--brand-contrast)]" : "bg-surface text-muted"
+                      }`}
+                    >
+                      <Icon size={17} />
+                    </span>
+                    <span className="min-w-0">
+                      <span className={`block text-[0.84rem] font-extrabold ${active ? "text-brand" : "text-ink"}`}>
+                        {opt.label}
+                      </span>
+                      <span className="mt-0.5 block text-[0.71rem] leading-relaxed font-medium text-muted">
+                        {opt.desc}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {settings.celebration !== "off" ? (
+              <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-surface-2 px-3.5 py-2.5">
+                <p className="text-[0.74rem] leading-relaxed text-muted">
+                  වීඩියෝ එකේ play/pause වගේ පාලන බොත්තම් නොපෙන්වා, ඉවර වුණාම තනිවම අතුරුදහන් වෙනවා.
+                </p>
+                <button type="button" className="btn btn-soft btn-sm shrink-0" onClick={onPreviewCelebration}>
+                  <Play size={14} />
+                  පෙර බලන්න
+                </button>
+              </div>
+            ) : null}
           </section>
 
           {/* Notifications */}
@@ -583,7 +678,7 @@ export function SettingsView({
             </div>
 
             <p className="mt-3.5 text-[0.82rem] leading-relaxed text-muted">
-              DailyWin විවෘතව තියෙන විට (හෝ phone එකේ install කර background එකේ ක්‍රියාත්මක වන විට) වැඩ සහ චක්‍ර කොටස් වේලාවට මතක් කරනවා. දැනුම්දීම් ලබාගැනීමට අවසර දෙන්න.
+              DailyWin විවෘතව තියෙන විට (හෝ phone එකේ install කර background එකේ ක්‍රියාත්මක වන විට) වැඩ සහ Routine කොටස් වේලාවට මතක් කරනවා. දැනුම්දීම් ලබාගැනීමට අවසර දෙන්න.
             </p>
 
             <div className="mt-4 flex flex-wrap gap-2">
@@ -641,7 +736,7 @@ export function SettingsView({
                   </h2>
                   <p className="mt-1 max-w-[28rem] text-[0.8rem] leading-relaxed text-muted">
                     {install.installed
-                      ? "ඔබ දැන් DailyWin home screen එකෙන් විවෘත කරන්න පුළුවන්. Offline වුණත් ඔබේ වැඩ සහ චක්‍ර වැඩ කරයි."
+                      ? "ඔබ දැන් DailyWin home screen එකෙන් විවෘත කරන්න පුළුවන්. Offline වුණත් ඔබේ වැඩ සහ Routines වැඩ කරයි."
                       : "Home screen එකේ icon එකක් ලෙස install කළාම browser tab නැතුව, සැබෑ app එකක් වගේ වේලාවට විවෘත කරගන්න පුළුවන්."}
                   </p>
                 </div>
@@ -698,7 +793,7 @@ export function SettingsView({
                   </div>
                   <h2 className="font-display text-[1.2rem] font-extrabold leading-snug text-white">
                     {license.lifetime
-                      ? "සදාකාලික ප්‍රවේශය 🎉"
+                      ? "Lifetime ප්‍රවේශය 🎉"
                       : license.paidActive
                         ? "DailyWin සක්‍රීයයි ✨"
                         : "නොමිලේ අත්දැකීම"}
@@ -790,7 +885,7 @@ export function SettingsView({
                     disabled
                   >
                     <BadgeCheck size={16} />
-                    සදාකාලික ප්‍රවේශය සක්‍රීයයි
+                    Lifetime ප්‍රවේශය සක්‍රීයයි
                   </button>
                 )}
                 <button
@@ -836,7 +931,7 @@ export function SettingsView({
             <SectionTitle
               icon={Database}
               title="දත්ත සහ Backup"
-              desc="ඔබේ වැඩ, ඉලක්ක, චක්‍ර සහ ප්‍රගතිය මේ උපාංගයේ browser එකේ පමණක් ගබඩා වේ."
+              desc="ඔබේ වැඩ, Goals, Routines සහ ප්‍රගතිය මේ උපාංගයේ browser එකේ පමණක් ගබඩා වේ."
             />
 
             <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -873,7 +968,7 @@ export function SettingsView({
                   සියලු දත්ත මකා දමන්න
                 </div>
                 <p className="mt-0.5 text-[0.74rem] leading-relaxed text-muted">
-                  වැඩ, ඉලක්ක, චක්‍ර සහ සැකසුම් නැවත ආරම්භ කරයි. මේක අහෝසි කරන්න බැහැ.
+                  වැඩ, Goals, Routines සහ සැකසුම් නැවත ආරම්භ කරයි. මේක අහෝසි කරන්න බැහැ.
                 </p>
               </div>
               <button
@@ -893,7 +988,7 @@ export function SettingsView({
               DailyWin ගැන
             </div>
             <p>
-              DailyWin v1.0 · දවසේ රිද්මය. වැඩ, දෛනික චක්‍ර, ඉලක්ක සහ ප්‍රගතිය එකම තැනකින් සම්පූර්ණ කරගන්න සිංහලෙන් හදපු දෛනික සැලසුම්කරුවෙක්. ඔබේ දත්ත කිසිදු server එකකට නොයවා මේ උපාංගයේම රැඳේ.
+              DailyWin v1.0 · Daily Flow. වැඩ, Daily Routines, Goals සහ ප්‍රගතිය එකම තැනකින් සම්පූර්ණ කරගන්න සිංහලෙන් හදපු දෛනික සැලසුම්කරුවෙක්. ඔබේ දත්ත කිසිදු server එකකට නොයවා මේ උපාංගයේම රැඳේ.
             </p>
           </section>
         </div>
@@ -902,7 +997,7 @@ export function SettingsView({
       <ConfirmDialog
         open={pendingImport !== null}
         title="Backup එක ප්‍රතිස්ථාපනය කරන්නද?"
-        message="දැනට තියෙන වැඩ, ඉලක්ක, චක්‍ර සහ සැකසුම් වෙනුවට මේ backup එකේ දත්ත ආදේශ වේ."
+        message="දැනට තියෙන වැඩ, Goals, Routines සහ සැකසුම් වෙනුවට මේ backup එකේ දත්ත ආදේශ වේ."
         confirmLabel="ඔව්, ප්‍රතිස්ථාපනය කරන්න"
         cancelLabel="අවලංගු කරන්න"
         onClose={() => setPendingImport(null)}
@@ -917,7 +1012,7 @@ export function SettingsView({
       <ConfirmDialog
         open={confirmReset}
         title="සියල්ල මකා දමන්නද?"
-        message="ඔබේ සියලු වැඩ, ඉලක්ක, චක්‍ර සහ ප්‍රගතිය මකා දැමේ. මේක නැවත ගොනු කරන්න බැහැ — අවශ්‍ය නම් කලින් backup එකක් බාගෙන තබාගන්න."
+        message="ඔබේ සියලු වැඩ, Goals, Routines සහ ප්‍රගතිය මකා දැමේ. මේක නැවත ගොනු කරන්න බැහැ — අවශ්‍ය නම් කලින් backup එකක් බාගෙන තබාගන්න."
         confirmLabel="ඔව්, සියල්ල මකන්න"
         cancelLabel="අත්හරින්න"
         danger

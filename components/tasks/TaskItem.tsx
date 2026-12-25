@@ -42,8 +42,8 @@ export function TaskItem({ task, onEdit, dense = false, showGoal = true }: TaskI
         void celebrate("target");
         const streakText =
           res.streak > 1
-            ? ` දින ${res.streak}ක් අඛණ්ඩව ඉලක්කය සම්පූර්ණ කරනවා! 🔥`
-            : " අදේ ඉලක්කය සම්පූර්ණයි! 🎉";
+            ? ` දින ${res.streak}ක් අඛණ්ඩව Target එක සම්පූර්ණ කරනවා! 🔥`
+            : " Today Missions සම්පූර්ණයි! 🎉";
         toast(`නියමයි! ${streakText}`, { kind: "celebrate", duration: 6000 });
       } else {
         if (res.activity.doneCount === 1) void celebrate("small");
